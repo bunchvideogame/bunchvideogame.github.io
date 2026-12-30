@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Check</title><p id="p">connecting</p><script type="module">
+import{sala}from'./lib/salas_online.js';const t=performance.now(),p=document.getElementById('p'),yo=Math.random().toString(36).slice(2,6);const r=await sala.join('bunch-prueba-'+new Date().toISOString().slice(0,13));r.presence({v:1,yo});let ya=0;setInterval(()=>r.presence({n:Date.now()}),500);r.onPeers(e=>{const o=e.peers.filter(x=>!x.sameTab&&x.presence.yo);if(o.length&&!ya)ya=((performance.now()-t)/1000).toFixed(1);p.textContent=`me ${yo}, others: ${o.map(x=>x.presence.yo).join()||'none'}, first after ${ya} s`});
+</script>
