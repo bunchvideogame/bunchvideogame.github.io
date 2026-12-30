@@ -232,6 +232,7 @@ invite|Invite a friend|Invitar a un amigo|Convidar um amigo|Inviter un ami|Freun
 inviteT|Come play BUNCH! with me|Vení a jugar a BUNCH! conmigo|Venha jogar BUNCH! comigo|Viens jouer à BUNCH! avec moi|Komm, spiel BUNCH! mit mir|Vieni a giocare a BUNCH! con me
 copied|Link copied|Enlace copiado|Link copiado|Lien copié|Link kopiert|Link copiato
 goIn|You are in the room|Ya estás en la sala|Você está na sala|Tu es dans la salle|Du bist im Raum|Sei nella stanza
+noLink|Found the room, but this network blocks the connection. Try another Wi-Fi|Encontré la sala, pero esta red no deja conectarse. Probá con otro Wi-Fi|Encontrei a sala, mas esta rede bloqueia a conexão. Tente outro Wi-Fi|Salon trouvé, mais ce réseau bloque la connexion. Essaie un autre Wi-Fi|Raum gefunden, aber dieses Netz blockiert die Verbindung. Versuch ein anderes WLAN|Stanza trovata, ma questa rete blocca la connessione. Prova un altro Wi-Fi
 sameWifi|Everybody has to be on the same Wi-Fi|Todos tienen que estar en el mismo Wi-Fi|Todos precisam estar no mesmo Wi-Fi|Tout le monde doit être sur le même Wi-Fi|Alle müssen im selben WLAN sein|Tutti devono essere sullo stesso Wi-Fi
 openRoom|Open|Abrir|Abrir|Ouvrir|Öffnen|Apri
 Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill
