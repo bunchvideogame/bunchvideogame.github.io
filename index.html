@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BUNCH!</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="letras.css"><link rel="icon" href="icono.png"><meta property="og:title" content="BUNCH!"><meta property="og:description" content="Fifteen little clay animals and an Arcade full of games. Free."><meta property="og:image" content="https://bunchvideogame.github.io/hero.jpg">
+<style>
+:root{color-scheme:light;--ink:#2b2030;--cream:#fbf1da;--coral:#e9685a;--teal:#176f61;--mustard:#f2b93b;--sky:#bfe3f4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Rubik Mono One',Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(26px,4vw,40px)}p{margin:0;max-width:62ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--sky) url(hero.jpg) 42% top/cover no-repeat;min-height:min(92vh,860px);display:flex;align-items:flex-end;position:relative}
+#top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#get{width:100%;background:var(--mustard);padding:22px max(5vw,16px) 28px}
+#get p{font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.35}
+#dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:18px}
+.go{display:flex;flex-direction:column;gap:4px;justify-content:center;background:var(--ink);color:#fff;border-radius:18px;padding:16px 22px 18px;min-height:96px;text-decoration:none;box-shadow:0 7px 0 #a9552f;cursor:pointer}
+.go b{font:400 clamp(18px,2vw,23px)/1.15 'Rubik Mono One',Rubik,sans-serif}.go span{font-size:16px;line-height:1.35}
+.go.me{background:var(--teal)}.go:hover{transform:translateY(2px);box-shadow:0 5px 0 #a9552f}.go:active{transform:translateY(7px);box-shadow:none}.go[aria-disabled=true]{cursor:progress;opacity:.8}
+#get #say{font-size:16px;font-weight:500;margin-top:20px;min-height:1.5em}
+@media(max-width:700px),(orientation:portrait){#top{min-height:0;display:block;background-size:auto 62vw;background-position:46% 0;padding-top:56vw}}
+</style>
+<header id="top"><h1>BUNCH!</h1><div id="get"><div class="in"><p>Fifteen little clay animals, one hill to explore and an Arcade full of games. Pick your device.</p><div id="dev">
+<a class="go" id="win" data-f="BUNCH_PC.zip" href="BUNCH_PC.zip" download><b>Windows</b><span>Download, 23 MB. Windows 10 or 11.</span></a>
+<a class="go" id="and" data-f="BUNCH.apk" href="BUNCH.apk" download><b>Android</b><span>Download, 24 MB. Android 8 or newer.</span></a>
+<a class="go" id="web" href="play/"><b>iPhone and iPad</b><span>Play in Safari. Nothing to install.</span></a></div>
+<p id="say" role="status">Free. Early version: the release is on February 12, 2027.</p></div></div></header>
+
+<style>
+#how{background:var(--cream)}#how ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+#how li{background:#fff;border-radius:18px;padding:22px;border-bottom:9px solid #a9552f}#how b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
+</style>
+<section id="how" class="band"><div class="in"><h2>How to open it</h2><ol>
+<li><b>Windows</b>Right-click BUNCH_PC.zip and pick “Extract all”. Double-click BUNCH.exe. Windows may say it doesn't know who made it: click “More info”, then “Run anyway”.</li>
+<li><b>Android</b>Open BUNCH.apk from your downloads. Android asks if you want to install apps from there: say yes, then “Install”.</li>
+<li><b>iPhone and iPad</b>Press the button and wait for it to load. Turn the screen sideways to see more. It works the same on a Mac or any computer with a browser.</li></ol></div></section>
+
+<style>
+#see{background:var(--teal);color:#fff}
+#pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}#pics figure{margin:0}#pics figure:first-child{grid-column:1/-1}#pics figure:first-child img{aspect-ratio:16/9}#pics img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block}#pics figcaption{margin-top:10px;font-size:17px}#pics b{font-size:20px;display:block}
+</style>
+<section id="see" class="band"><div class="in"><h2>What's inside</h2><div id="pics"><figure><img src="maze.jpg" alt="A game of tag between the blue walls of the maze" loading="lazy"><figcaption><b>The Maze</b>Hide and seek, tag, freeze tag, splat tag and a hunt for cups.</figcaption></figure>
+<figure><img src="freeze.jpg" alt="A frozen animal on the floor of the giant kitchen" loading="lazy"><figcaption><b>Giant Kitchen</b>The same games in a kitchen where you are as small as a cup.</figcaption></figure>
+<figure><img src="tower.jpg" alt="Several animals climbing the round tower" loading="lazy"><figcaption><b>Glaze Rise</b>Climb the tower. The glaze is coming up behind you.</figcaption></figure>
+<figure><img src="bar.jpg" alt="The mini bar of the Arcade with its stools and a table" loading="lazy"><figcaption><b>Mini bar</b>Six drinks without alcohol. Each one does something to you.</figcaption></figure>
+<figure><img src="bowling.jpg" alt="The two bowling lanes of the Arcade" loading="lazy"><figcaption><b>Bowling</b>Two lanes, five turns and a board that keeps the score.</figcaption></figure>
+<figure><img src="colors.jpg" alt="The color menu, with Taffy painted green" loading="lazy"><figcaption><b>Your own colors</b>Thirty glazes for the body, the details and the eyes of each animal.</figcaption></figure>
+<figure><img src="night.jpg" alt="The hill at night with the lanterns on" loading="lazy"><figcaption><b>Day and night</b>A garden to walk around, trees to climb, and lanterns when it gets dark.</figcaption></figure></div></div></section>
+
+<style>
+#know{background:var(--coral);color:var(--ink)}#know dl{margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 40px}#know dt{font-weight:700;font-size:20px}#know dd{margin:2px 0 0}
+footer{background:var(--ink);color:var(--cream);padding:26px max(5vw,16px)}footer p{font-size:15px}footer a{color:var(--mustard)}
+</style>
+<section id="know" class="band"><div class="in"><h2>Good to know</h2><dl>
+<div><dt>What it needs</dt><dd>On Windows, Microsoft Edge or Google Chrome. On Android, nothing else. Both work without internet. In the browser you need internet.</dd></div>
+<div><dt>Playing together</dt><dd>Windows and Android can share a room if everyone is on the same Wi-Fi. With fewer than five players, computer players join until the match ends.</dd></div>
+<div><dt>Your account</dt><dd>It lives only on your device. Nobody can recover the password, so write it down with an adult.</dd></div>
+<div><dt>Your voice</dt><dd>The microphone starts off. When you turn it on, only the people in your room hear you, and nothing is recorded.</dd></div>
+<div><dt>Controls</dt><dd>On a touch screen: left thumb walks, right thumb jumps, drag to look. On a keyboard: WASD to walk, Space to jump and climb, F to hit, E to use, T for emotes, M for the mic, Esc for the menu.</dd></div>
+<div><dt>Remove it</dt><dd>On Android, uninstall it like any app. On Windows, delete BUNCH.exe and the folder %LOCALAPPDATA%\BUNCH.</dd></div></dl></div></section>
+<footer><div class="in"><p>Version 2.2. <a href="privacy.html">Privacy policy and contact</a></p></div></footer>
+<script>
+{// Put public links here (Google Drive, itch.io...) and the buttons open them. Empty: the file that sits next to this page.
+const LINKS={win:'',and:''};
+const $=i=>document.getElementById(i),say=t=>{$('say').textContent=t},ua=navigator.userAgent;
+const me=/Android/.test(ua)?'and':/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'web':/Windows/.test(ua)?'win':'';if(me)$(me).classList.add('me');
+const c=window.claude&&window.claude.use;let d=null,asked=false,on=false;if(c)c.call(window.claude,'downloads').then(x=>{d=x;asked=true}).catch(()=>{asked=true});
+for(const id of['win','and']){const a=$(id),f=a.dataset.f;if(LINKS[id]){a.href=LINKS[id];a.target='_blank';a.rel='noopener';a.removeAttribute('download');continue}
+ a.addEventListener('click',async e=>{if(!c)return;e.preventDefault();if(on)return;if(!d){say(asked?'This download is not open to everyone yet. You can play in the browser with the third button.':'One moment, then press the button again.');return}on=true;a.setAttribute('aria-disabled','true');
+ try{const r=await fetch(f);if(!r.ok)throw 0;const n=id==='win'?23:24,k=[],l=r.body.getReader();let g=0;for(;;){const{done,value}=await l.read();if(done)break;k.push(value);g+=value.length;say('Getting the game: '+(g/1e6).toFixed(0)+' of '+n+' MB')}await d.save({filename:f,data:new Blob(k)});say(id==='win'?'Saved. Now unzip it and open BUNCH.exe on a Windows computer.':'Saved. Now open BUNCH.apk on an Android phone.')}
+ catch(x){say(x&&x.code==='declined'?'Not saved. Press the button when you want it.':'The game could not be saved here. Try again in a browser.')}
+ on=false;a.removeAttribute('aria-disabled')})}}
+</script></body></html>
