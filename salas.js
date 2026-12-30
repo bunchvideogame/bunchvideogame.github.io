@@ -32,7 +32,7 @@ export function salas(W,{nombres,cambio,aviso,yo=()=>({}),A={}}){let R=null,S=nu
   paso};
  W.amigos=G.amigos;   // los ojos siguen al amigo que tenes cerca
  async function entra(c,nueva){G.salir();let s;try{s=await R.join('bunch-'+c)}catch(e){return'roomOff'}
-  const t0=G.t0=Date.now()+Math.random();s.presence({v:1,t:t0});for(let i=0;i<(nueva?6:14)&&!otros(s).length;i++)await espera(.25);await espera(.35);const o=otros(s);
+  const t0=G.t0=Date.now()+Math.random();s.presence({v:1,t:t0});for(let i=0;i<(nueva?6:window.BUNCH_WEB?72:14)&&!otros(s).length;i++)await espera(.25);await espera(.35);const o=otros(s);
   if(nueva===true&&o.length){s.leave();return'ocupada'}if(nueva===false&&!o.length){s.leave();return'noRoom'}if(o.filter(p=>+p.presence.t<t0).length>=MAX){s.leave();return'roomFull'}
   S=s;G.codigo=c;firma='';s.onPeers(q=>{if(S===s)gente(q)},()=>{if(S===s){G.salir();aviso('roomLost')}});cambio();W.son?.('entra');return''}
  const otros=s=>s.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence?.v===1);

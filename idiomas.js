@@ -228,6 +228,10 @@ blockAsk|Block {0}? You won\'t see or hear them again.|¿Bloquear a {0}? No lo v
 cancel|Cancel|Cancelar|Cancelar|Annuler|Abbrechen|Annulla
 privacy|Privacy policy|Política de privacidad|Política de privacidade|Politique de confidentialité|Datenschutzerklärung|Informativa sulla privacy
 close|Close|Cerrar|Fechar|Fermer|Schließen|Chiudi
+invite|Invite a friend|Invitar a un amigo|Convidar um amigo|Inviter un ami|Freund einladen|Invita un amico
+inviteT|Come play BUNCH! with me|Vení a jugar a BUNCH! conmigo|Venha jogar BUNCH! comigo|Viens jouer à BUNCH! avec moi|Komm, spiel BUNCH! mit mir|Vieni a giocare a BUNCH! con me
+copied|Link copied|Enlace copiado|Link copiado|Lien copié|Link kopiert|Link copiato
+goIn|You are in the room|Ya estás en la sala|Você está na sala|Tu es dans la salle|Du bist im Raum|Sei nella stanza
 sameWifi|Everybody has to be on the same Wi-Fi|Todos tienen que estar en el mismo Wi-Fi|Todos precisam estar no mesmo Wi-Fi|Tout le monde doit être sur le même Wi-Fi|Alle müssen im selben WLAN sein|Tutti devono essere sullo stesso Wi-Fi
 openRoom|Open|Abrir|Abrir|Ouvrir|Öffnen|Apri
 Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill|Kiln Hill
