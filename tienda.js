@@ -1,5 +1,5 @@
 // Bunch Tokens y accesorios. Se ganan jugando; no se compran con plata de verdad.
-import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=7503e935';
+import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=5ec5522c';
 let D=null,GE={};const M4=T.Matrix4,V3=T.Vector3;
 export const datos=()=>D;
 export async function cargar(W){if(D)return D;const[d,g]=await Promise.all(['accesorios.json',W.cine?'ropa_cine.json':'ropa.json'].map(f=>fetch(f).then(r=>r.json())));for(const n in g)GE[n]=desempaca(g[n]);W.GE=GE;W.mAcc??=fino(W.o);D=d;D.info=Object.fromEntries(d.lista.map(([id,nombre,lugar,precio])=>[id,{id,nombre,lugar,precio}]));return D}
@@ -27,6 +27,6 @@ export function montar(W,B){const J=W.J,U=W.U,s=W.s;W.monedas=(J.monedas||[]).ma
  for(const[id,x,y,h,px,py,pz]of J.tienda){const g=muestra(W,id);g.position.copy(U([x,y,h]));g.rotation.y=-Math.PI/2;s.add(g);const v=D.info[id].precio,k=String(v).length;num(fila([px,py,pz],[-1,0],.115,k,os),v,k);const b=W.B.clone(),bo=J.botones['BUY '+id];b.material=W.B.material.clone();b.material.onBeforeCompile=W.B.material.onBeforeCompile;b.material.customProgramCacheKey=W.B.material.customProgramCacheKey;b.position.copy(U(bo));b.rotation.set(0,0,Math.PI/2);s.add(b);W.venta.push({id,g,b,p:g.position})}
  const sa=fila(J.saldo.slice(0,3),J.saldo.slice(3),.17,4,cl),co=fila(J.codigo.slice(0,3),J.codigo.slice(3),.19,6,cl);W.codigo=c=>num(co,c||'',6);W.codigo('');
  for(const k in J.botones)if(/^(KEY|ROOM) /.test(k)){const b=W.B.clone(),n=new V3(J.codigo[3],0,-J.codigo[4]);b.position.copy(U(J.botones[k]));b.quaternion.setFromUnitVectors(new V3(0,1,0),n);s.add(b)}
- W.pts.sala=U(J.codigo);const pinta=()=>{num(sa,Math.min(9999,B.n),4);for(const v of W.venta)v.b.material.color.set(B.puesto(v.id)?'#ffb04a':B.tiene(v.id)?'#8fe0c4':'#ffffff')};pinta();return pinta}
+ (W.fuera||W).pts.sala=U(J.codigo);const pinta=()=>{num(sa,Math.min(9999,B.n),4);for(const v of W.venta)v.b.material.color.set(B.puesto(v.id)?'#ffb04a':B.tiene(v.id)?'#8fe0c4':'#ffffff')};pinta();return pinta}
 /** 'tienda' o 'sala' si estas parado adelante */
-export function frente(W){if(W.zona)return null;if(!W.venta)return null;const x=11.08-W.pos.x,z=-1.5-W.pos.z;if(x>.2&&x<1.7&&Math.abs(z)<1.9)return'tienda';const p=W.pts.sala;return Math.hypot(p.x-W.pos.x,p.z-W.pos.z)<1.35?'sala':null}
+export function frente(W){if(W.zona)return null;if(!W.venta)return null;const x=11.08-W.pos.x,z=-1.5-W.pos.z;if(x>.2&&x<1.7&&Math.abs(z)<1.9)return'tienda';const p=W.pts?.sala;if(!p)return null;return Math.hypot(p.x-W.pos.x,p.z-W.pos.z)<1.35?'sala':null}

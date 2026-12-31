@@ -336,6 +336,9 @@ dEarth|Earth: you weigh the same as always|Tierra: pesás lo de siempre|Terra: v
 dJup|Jupiter: everything weighs 2.5 times more|Júpiter: todo pesa 2,5 veces más|Júpiter: tudo pesa 2,5 vezes mais|Jupiter : tout pèse 2,5 fois plus|Jupiter: Alles wiegt 2,5-mal so viel|Giove: tutto pesa 2,5 volte di più
 dSpace|Space: nothing falls. Hold Jump to float up|Espacio: nada se cae. Mantené Saltar para subir flotando|Espaço: nada cai. Segure Pular para subir flutuando|Espace : rien ne tombe. Garde Sauter appuyé pour monter en flottant|Weltall: Nichts fällt. Halte Springen gedrückt, um hochzuschweben|Spazio: niente cade. Tieni premuto Salta per salire fluttuando
 l_hola|Welcome to the Lab! Press anything|¡Bienvenido al Laboratorio! Apretá lo que quieras|Boas-vindas ao Laboratório! Aperte o que quiser|Bienvenue au Labo ! Appuie sur tout ce que tu veux|Willkommen im Labor! Drück, was du willst|Ecco il Laboratorio! Premi quello che vuoi
+lighter|The game closed by itself last time. Now it runs lighter|La última vez el juego se cerró solo. Ahora va más liviano|Da última vez o jogo fechou sozinho. Agora está mais leve|La dernière fois, le jeu s'est fermé tout seul. Il est maintenant plus léger|Letztes Mal hat sich das Spiel selbst beendet. Jetzt läuft es leichter|L'ultima volta il gioco si è chiuso da solo. Ora è più leggero
+lastProb|Last problems|Últimos problemas|Últimos problemas|Derniers problèmes|Letzte Probleme|Ultimi problemi
+l_off|Get off|Bajar|Descer|Descendre|Absteigen|Scendi
 l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
 l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
 l_build|Put everything back|Ordenar todo|Arrumar tudo|Tout remettre en place|Alles wieder aufbauen|Rimetti tutto a posto
