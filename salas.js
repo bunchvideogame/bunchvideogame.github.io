@@ -32,9 +32,9 @@ export function salas(W,{nombres,cambio,aviso,yo=()=>({}),A={}}){let R=null,S=nu
   paso};
  W.amigos=G.amigos;   // los ojos siguen al amigo que tenes cerca
  async function entra(c,nueva){G.salir();let s;try{s=await R.join('bunch-'+c)}catch(e){return'roomOff'}
-  const t0=G.t0=Date.now()+Math.random();s.presence({v:1,t:t0});for(let i=0;i<(nueva?6:window.BUNCH_WEB?72:14)&&!otros(s).length;i++)await espera(.25);await espera(.35);const o=otros(s);
-  if(nueva===true&&o.length){s.leave();return'ocupada'}if(nueva===false&&!o.length){s.leave();return window.BUNCH_FALLO?'noLink':'noRoom'}if(o.filter(p=>+p.presence.t<t0).length>=MAX){s.leave();return'roomFull'}
-  S=s;G.codigo=c;firma='';s.onPeers(q=>{if(S===s)gente(q)},()=>{if(S===s){G.salir();aviso('roomLost')}});cambio();W.son?.('entra');return''}
+  const t0=G.t0=Date.now()+Math.random();s.presence({v:1,t:t0});if(window.BUNCH_WEB){/* por internet: esperar a estar conectado, y recien ahi decidir si la sala existe */const fin=Date.now()+(nueva?9000:22000);while(Date.now()<fin&&!otros(s).length){if(nueva?s.marca||s.tiempo>1200:s.marca?s.tiempo>3500:s.tiempo>9000)break;await espera(.15)}}else for(let i=0;i<(nueva?6:14)&&!otros(s).length;i++)await espera(.25);await espera(.35);const o=otros(s);
+  if(nueva===true&&(o.length||s.marca)){s.leave();return'ocupada'}if(nueva===false&&!o.length&&!s.marca){const r=window.BUNCH_WEB&&!s.red?'noNet':'noRoom';s.leave();return r}if(o.filter(p=>+p.presence.t<t0).length>=MAX){s.leave();return'roomFull'}
+  S=s;G.codigo=c;firma='';s.anuncia?.();G.sola=nueva===false&&!o.length;if(G.sola)aviso('waitF');s.onPeers(q=>{if(S===s)gente(q)},()=>{if(S===s){G.salir();aviso('roomLost')}});cambio();W.son?.('entra');return''}
  const otros=s=>s.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence?.v===1);
  function gente(q){const vivos=new Set;for(const p of otros(S).sort((a,b)=>a.presence.t-b.presence.t).slice(0,MAX)){vivos.add(p.peer);const d=p.presence,n=nombres.includes(d.c)?d.c:null;if(!n)continue;let o=G.lista.get(p.peer);if(!o){o={n:null,a:null,pos:new T.Vector3,ya:false,yaw:0,e:null};G.lista.set(p.peer,o);aviso('cameIn',apodo(d.n)||n);W.son?.('entra')}
    o.d=d;o.u=typeof d.u==='string'&&/^[0-9a-f]{12}$/.test(d.u)?d.u:'';if(Array.isArray(d.p))o.pos.set(num(d.p[0],-40,100),num(d.p[1],-6,30),num(d.p[2],-40,40));o.yaw=num(d.y,-99,99);const ap=apodo(d.n);if(ap!==o.ap){o.ap=ap;o.ca&&=(W.s.remove(o.ca),null)}if(d.z&&!mudos.has(p.peer)&&!malo(o)&&W.ac&&A.voces>0){o.par??=new Parlante(W.ac,W.sale||W.ac.destination);o.par.llega(d.z)}
