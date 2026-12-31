@@ -1,5 +1,5 @@
 // Bunch Tokens y accesorios. Se ganan jugando; no se compran con plata de verdad.
-import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=e2645fa8';
+import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=7503e935';
 let D=null,GE={};const M4=T.Matrix4,V3=T.Vector3;
 export const datos=()=>D;
 export async function cargar(W){if(D)return D;const[d,g]=await Promise.all(['accesorios.json',W.cine?'ropa_cine.json':'ropa.json'].map(f=>fetch(f).then(r=>r.json())));for(const n in g)GE[n]=desempaca(g[n]);W.GE=GE;W.mAcc??=fino(W.o);D=d;D.info=Object.fromEntries(d.lista.map(([id,nombre,lugar,precio])=>[id,{id,nombre,lugar,precio}]));return D}

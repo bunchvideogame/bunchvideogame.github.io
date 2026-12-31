@@ -327,6 +327,47 @@ Picnic Corner|Picnic Corner|Rincón de Picnic|Canto do Piquenique|Coin Pique-niq
 Front Gate|Front Gate|Entrada|Portão|Grand Portail|Eingangstor|Ingresso
 The Maze|The Maze|El Laberinto|O Labirinto|Le Labyrinthe|Das Labyrinth|Il Labirinto
 Giant Kitchen|Giant Kitchen|Cocina Gigante|Cozinha Gigante|Cuisine Géante|Riesenküche|Cucina Gigante
+gMoon|Moon gravity|Gravedad de la Luna|Gravidade da Lua|Gravité de la Lune|Mondschwerkraft|Gravità della Luna
+gEarth|Earth gravity|Gravedad de la Tierra|Gravidade da Terra|Gravité de la Terre|Erdschwerkraft|Gravità della Terra
+gJup|Jupiter gravity|Gravedad de Júpiter|Gravidade de Júpiter|Gravité de Jupiter|Jupiterschwerkraft|Gravità di Giove
+gSpace|No gravity|Sin gravedad|Sem gravidade|Sans gravité|Keine Schwerkraft|Senza gravità
+dMoon|Moon: you jump six times higher|Luna: saltás seis veces más alto|Lua: você pula seis vezes mais alto|Lune : tu sautes six fois plus haut|Mond: Du springst sechsmal so hoch|Luna: salti sei volte più in alto
+dEarth|Earth: you weigh the same as always|Tierra: pesás lo de siempre|Terra: você pesa o de sempre|Terre : tu pèses comme d'habitude|Erde: Du wiegst so viel wie immer|Terra: pesi come sempre
+dJup|Jupiter: everything weighs 2.5 times more|Júpiter: todo pesa 2,5 veces más|Júpiter: tudo pesa 2,5 vezes mais|Jupiter : tout pèse 2,5 fois plus|Jupiter: Alles wiegt 2,5-mal so viel|Giove: tutto pesa 2,5 volte di più
+dSpace|Space: nothing falls. Hold Jump to float up|Espacio: nada se cae. Mantené Saltar para subir flotando|Espaço: nada cai. Segure Pular para subir flutuando|Espace : rien ne tombe. Garde Sauter appuyé pour monter en flottant|Weltall: Nichts fällt. Halte Springen gedrückt, um hochzuschweben|Spazio: niente cade. Tieni premuto Salta per salire fluttuando
+l_hola|Welcome to the Lab! Press anything|¡Bienvenido al Laboratorio! Apretá lo que quieras|Boas-vindas ao Laboratório! Aperte o que quiser|Bienvenue au Labo ! Appuie sur tout ce que tu veux|Willkommen im Labor! Drück, was du willst|Ecco il Laboratorio! Premi quello che vuoi
+l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
+l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
+l_build|Put everything back|Ordenar todo|Arrumar tudo|Tout remettre en place|Alles wieder aufbauen|Rimetti tutto a posto
+l_magnet|Turn on the magnet|Prender el imán|Ligar o ímã|Allumer l'aimant|Magnet einschalten|Accendi il magnete
+l_magnetOff|Turn off the magnet|Apagar el imán|Desligar o ímã|Éteindre l'aimant|Magnet ausschalten|Spegni il magnete
+l_swing|Swing the balls|Balancear las bolas|Balançar as bolas|Lancer les boules|Kugeln schwingen lassen|Fai oscillare le sfere
+l_drop|Drop them|Soltarlas|Soltar|Les lâcher|Fallen lassen|Lasciale cadere
+l_airOff|Take the air out|Sacar el aire|Tirar o ar|Enlever l'air|Luft absaugen|Togli l'aria
+l_airOn|Let the air in|Dejar entrar el aire|Deixar o ar entrar|Laisser entrer l'air|Luft hereinlassen|Fai entrare l'aria
+airOff|No air: the feather and the iron ball fall together|Sin aire: la pluma y la bola de hierro caen juntas|Sem ar: a pena e a bola de ferro caem juntas|Sans air : la plume et la boule de fer tombent ensemble|Ohne Luft: Feder und Eisenkugel fallen gleich schnell|Senza aria: la piuma e la palla di ferro cadono insieme
+airOn|With air: the feather falls slowly|Con aire: la pluma cae despacio|Com ar: a pena cai devagar|Avec de l'air : la plume tombe lentement|Mit Luft: Die Feder fällt langsam|Con l'aria: la piuma cade piano
+l_windOff|Turn off the fan|Apagar el ventilador|Desligar o ventilador|Éteindre le ventilateur|Ventilator ausschalten|Spegni il ventilatore
+l_windOn|Turn on the fan|Prender el ventilador|Ligar o ventilador|Allumer le ventilateur|Ventilator einschalten|Accendi il ventilatore
+l_pink|Add pink|Poner rosa|Pôr rosa|Ajouter du rose|Rosa dazugeben|Aggiungi rosa
+l_yellow|Add yellow|Poner amarillo|Pôr amarelo|Ajouter du jaune|Gelb dazugeben|Aggiungi giallo
+l_blue|Add blue|Poner azul|Pôr azul|Ajouter du bleu|Blau dazugeben|Aggiungi blu
+l_mirror|Turn the mirror|Girar el espejo|Girar o espelho|Tourner le miroir|Spiegel drehen|Gira lo specchio
+l_ride|Ride the marble|Subir a la bola|Entrar na bola|Monter dans la bille|In die Kugel steigen|Sali nella biglia
+l_touch|Touch it|Tocarla|Tocar|La toucher|Anfassen|Toccala
+l_speed|{0} km/h|{0} km/h|{0} km/h|{0} km/h|{0} km/h|{0} km/h
+rainbow|White light is made of all the colors!|¡La luz blanca tiene todos los colores!|A luz branca tem todas as cores!|La lumière blanche contient toutes les couleurs !|Weißes Licht enthält alle Farben!|La luce bianca contiene tutti i colori!
+p_boom|Boom!|¡Bum!|Bum!|Boum !|Bumm!|Bum!
+p_feather|Light as a feather: jump!|Liviano como una pluma: ¡saltá!|Leve como uma pena: pule!|Léger comme une plume : saute !|Federleicht: Spring!|Leggero come una piuma: salta!
+p_tiny|Tiny!|¡Chiquito!|Pequenininho!|Minuscule !|Winzig!|Piccolissimo!
+p_giant|Giant!|¡Gigante!|Gigante!|Géant !|Riesig!|Gigante!
+p_volcano|Foam volcano!|¡Volcán de espuma!|Vulcão de espuma!|Volcan de mousse !|Schaumvulkan!|Vulcano di schiuma!
+p_sparks|Golden sparks!|¡Chispas de oro!|Faíscas douradas!|Étincelles dorées !|Goldene Funken!|Scintille d'oro!
+p_snow|It is snowing!|¡Está nevando!|Está nevando!|Il neige !|Es schneit!|Nevica!
+p_bubbles|Pop the bubbles!|¡Reventá las burbujas!|Estoure as bolhas!|Éclate les bulles !|Lass die Blasen platzen!|Scoppia le bolle!
+p_lanterns|Flying lanterns!|¡Faroles que vuelan!|Lanternas voadoras!|Des lanternes volantes !|Fliegende Laternen!|Lanterne volanti!
+p_fireworks|Fireworks!|¡Fuegos artificiales!|Fogos de artifício!|Feu d'artifice !|Feuerwerk!|Fuochi d'artificio!
+The Lab|The Lab|El Laboratorio|O Laboratório|Le Labo|Das Labor|Il Laboratorio
 Glaze Rise|Glaze Rise|Torre del Esmalte|Torre de Esmalte|Tour d\'Émail|Glasurturm|Torre di Smalto`;
 const O=Object.keys(IDIOMAS),D={};for(const l of F.split('\n')){const[k,...v]=l.split('|');D[k]=v}
 let yo='en';export const idioma=n=>{if(O.includes(n))yo=n;return yo};

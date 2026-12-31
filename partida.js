@@ -1,6 +1,6 @@
 // Los juegos del Arcade: escondidas, mancha, mancha congelada, mancha de esmalte, busqueda de copas y el piso es esmalte.
 // Manda uno solo: el que lleva mas tiempo en el lugar (el anfitrion). Lleva el reloj, los roles y los jugadores de relleno; el resto recibe eso y avisa lo que hizo.
-import*as T from'three';import{animal,poner,abajo}from'./mundo.js?v=e2645fa8';
+import*as T from'three';import{animal,poner,abajo}from'./mundo.js?v=7503e935';
 const V3=T.Vector3,v=new V3,w=new V3,ry=new T.Ray,OX=80,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),az=n=>Math.floor(Math.random()*n),r2=x=>Math.round(x*100)/100;
 export const MODOS={hide:{id:'HIDE',esconde:25,dura:140,total:5},tag:{id:'TAG',dura:90,total:5},freeze:{id:'FREEZE',dura:120,total:6},infect:{id:'SPLAT',dura:90,total:6},hunt:{id:'HUNT',dura:75,total:4},rise:{id:'RISE',dura:130,total:5}};
 const ANI=['Idle','Walk','Run','Jump','Fall','Climb','Cheer','Sad','Shy','Laugh','Look','Dance','Wave'],COP=12;
@@ -77,7 +77,7 @@ export function partida(W,{nombres,AR,salas,premio,di,apodo}){const M={yo:Math.r
   k.vivo=true;const q=r==='q',c=g==='infect'?color.i:color.q;k.f.visible=q&&ver;k.d.visible=q;k.h.visible=r==='h';if(q){k.f.material.color.set(c);k.d.material.color.set(c);k.f.position.set(pos.x,pos.y+alto+.10+Math.sin(W.t*5)*.05,pos.z);k.f.rotation.y=W.t*2.4;k.d.position.set(pos.x,pos.y+.035,pos.z);k.d.scale.setScalar(1+.12*Math.sin(W.t*6))}if(r==='h')k.h.position.copy(pos)}
  const ALT={Pompom:1.5,Taffy:1.28,Sherbet:1.28,Pip:1.3,Gumdrop:1.26,Tumble:1.2,Nubbin:1.13};
  M.gente=()=>{const m=M.m;if(!m||m.z!==W.zona)return[];const L=gente(),r=[];for(const i in m.r){const g=L.find(g=>g.id===i),b=m.b.find(b=>b[0]===i);if(!g&&!b)continue;r.push({id:i,n:g?g.n:nombres[b[1]],a:g?g.a:nombres[b[1]],r:m.r[i],s:m.s[i]||0,yo:i===M.yo,bot:!g})}return r};
- M.paquete=()=>({id:M.yo,zn:W.zona||'',m:M.m&&!manda()&&M.m.z===W.zona?paq():null,ev:M.ev,h:W.talla&&W.talla<1?W.talla:undefined});
+ M.paquete=()=>({id:M.yo,zn:W.zona||'',m:M.m&&!manda()&&M.m.z===W.zona?paq():null,ev:M.ev,h:W.talla&&W.talla!==1?W.talla:undefined,lb:AR.lab?.paquete()});
  const paq=()=>{const m=M.m;return{...m,t:r2(m.t),y:r2(m.y),s:Object.fromEntries(Object.entries(m.s).map(([k,x])=>[k,Math.round(x*10)/10]))}};
  const sano=m=>m&&typeof m==='object'&&MODOS[m.g]&&m.z===W.zona&&m.r&&typeof m.r==='object'&&Array.isArray(m.b)&&Number.isFinite(m.t);
  M.sale=()=>{if(M.m&&!manda())M.m=null;M.m=null;for(const k of[...actores.keys()])quita(k);for(const k of marcas.values())for(const q of['f','h','d'])W.s.remove(k[q]);marcas.clear();for(const c of copas)W.s.remove(c);copas=[];if(lava)lava.visible=false;W.quietud=AR.sentado();W.veloz=W.veloz||1;res=null;ult={};B.clear();grande=null};
