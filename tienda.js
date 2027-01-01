@@ -1,5 +1,5 @@
 // Bunch Tokens y accesorios. Se ganan jugando; no se compran con plata de verdad.
-import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=630853a4';import{EX,pieza,anota,paso}from'./exclusivos.js?v=630853a4';
+import*as T from'three';import{fino,desempaca,huesos,lugar}from'./mundo.js?v=d58f14f4';import{EX,pieza,anota,paso}from'./exclusivos.js?v=d58f14f4';
 /** los que se mueven: alas, llamas, planetas... */export const mueve=paso;export const exclusivos=EX.map(e=>e[0]);
 let D=null,GE={};const M4=T.Matrix4,V3=T.Vector3;
 export const datos=()=>D;
