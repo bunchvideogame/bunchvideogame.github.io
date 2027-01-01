@@ -1,5 +1,5 @@
 // Salas privadas con codigo de 6 numeros. Usan el canal en vivo de la pagina: solo entran personas que pueden abrirla.
-import*as T from'three';import{animal,poner,DE_EMOTE,GESTOS}from'./mundo.js?v=5c0acd0b';import{vestir,datos}from'./tienda.js?v=5c0acd0b';import{pinta,limpia}from'./pintura.js?v=5c0acd0b';import{apodo}from'./cuenta.js?v=5c0acd0b';import{Parlante}from'./voz.js?v=5c0acd0b';import{censura}from'./censura.js?v=5c0acd0b';import{globo}from'./charla.js?v=5c0acd0b';
+import*as T from'three';import{animal,poner,DE_EMOTE,GESTOS}from'./mundo.js?v=e99d7c60';import{vestir,datos}from'./tienda.js?v=e99d7c60';import{pinta,limpia}from'./pintura.js?v=e99d7c60';import{apodo}from'./cuenta.js?v=e99d7c60';import{Parlante}from'./voz.js?v=e99d7c60';import{censura}from'./censura.js?v=e99d7c60';import{globo}from'./charla.js?v=e99d7c60';
 const tiene=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 export const MAX=8;const ALTO={Pompom:1.52,Taffy:1.3,Sherbet:1.3,Pip:1.32,Gumdrop:1.28,Tumble:1.22,Nubbin:1.15,Hoopla:1.0};const espera=s=>new Promise(r=>setTimeout(r,s*1000)),num=(x,a,b,d=0)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):d;
 /** cartelito con el apodo, arriba de la cabeza. Se agranda un poco cuando habla */
