@@ -1,7 +1,7 @@
 // El fantasma: Rascal todo negro, con los brazos en cruz. Sin efectos: flota y nada mas. Solo lo llama la cuenta bunch. Atraviesa todo, va por un jugador y despues por otro.
 // En una sala lo mueve quien lo llamo; si se va, sigue el que entro primero. Los demas preguntan al servidor si esa sala tiene permiso antes de creerlo.
 // A quien toca lo decide el aparato del tocado.
-import*as T from'three';import{HORA}from'./cara.js?v=18ab62f6';
+import*as T from'three';import{HORA}from'./cara.js?v=5c0acd0b';
 const V3=T.Vector3,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),num=(x,a,b)=>Number.isFinite(x)?cl(x,a,b):0,ZO=['','arcade','laberinto','cocina','esmalte','laboratorio'];
 /** que parte de los colores se queda sin textura mientras esta */
 export const BLANCAS=.55;
