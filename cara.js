@@ -54,8 +54,9 @@ vec3 cara(vec3 al,vec2 f,inout float gl){
 /** 0 afuera, 1 adentro del Arcade: la luz de fondo pasa de cielo a faroles */
 export const CAL={value:0};
 /** la hora del pueblo: uTi tine toda la luz, uNo prende los faroles, uFa son los faroles (lugar y fuerza). uSo y uVm: sombra viva de los personajes */
-export const HORA={uTi:{value:new T.Vector3(1,1,1)},uNo:{value:0},uFa:{value:[[8.01,1.8,-2.13,1],[4.16,1.81,-7.17,1],[-2.13,1.85,-8.01,1],[-7.17,1.96,-4.16,1],[-8.01,1.81,2.13,1],[-4.16,1.81,7.17,1],[3.3,1.8,7.6,1],[7.17,1.81,4.16,1],[11.8,2.53,-9.2,.9],[8.2,1.17,14.2,1.1],[0,1.1,1,1.5],[11.6,2.2,-.9,.7]].map(v=>new T.Vector4(...v))},uVd:{value:null},uVm:{value:new T.Matrix4},uVa:{value:0}};
-export const LUCES=`uniform vec3 uTi;uniform float uNo;uniform vec4 uFa[12];
+export const HORA={uBl:{value:0},uTi:{value:new T.Vector3(1,1,1)},uNo:{value:0},uFa:{value:[[8.01,1.8,-2.13,1],[4.16,1.81,-7.17,1],[-2.13,1.85,-8.01,1],[-7.17,1.96,-4.16,1],[-8.01,1.81,2.13,1],[-4.16,1.81,7.17,1],[3.3,1.8,7.6,1],[7.17,1.81,4.16,1],[11.8,2.53,-9.2,.9],[8.2,1.17,14.2,1.1],[0,1.1,1,1.5],[11.6,2.2,-.9,.7]].map(v=>new T.Vector4(...v))},uVd:{value:null},uVm:{value:new T.Matrix4},uVa:{value:0}};
+export const LUCES=`uniform float uBl;/* cuando esta el fantasma, muchos colores pierden su textura y quedan blancos. k elige cuales: siempre los mismos */vec3 blanca(vec3 a,vec3 k){if(uBl<=0.)return a;float h=fract(sin(dot(floor(k*7.3+.37),vec3(12.9898,78.233,37.719)))*43758.5453);return h<uBl?vec3(.88):a;}
+uniform vec3 uTi;uniform float uNo;uniform vec4 uFa[12];
 vec3 farol(vec3 p,vec3 n){if(uNo<.01)return vec3(0.);vec3 s=vec3(0.);for(int i=0;i<12;i++){vec3 d=uFa[i].xyz-p;float l=dot(d,d);if(l>90.)continue;s+=uFa[i].w*(.42+.58*max(0.,dot(n,d)/sqrt(l+.0001)))/(1.+l*.55);}return s*uNo*vec3(1.9,1.12,.48);}
 `;
 export const SOMBRA=`uniform sampler2D uVd;uniform mat4 uVm;uniform float uVa;
@@ -77,19 +78,19 @@ export const GESTOS={
  Dizzy:[1,1,0,0, 0,0,.8,-1, .10,-.10,.5,-.2, .8,.5,2,0]};
 export const DE_EMOTE={Wave:'Happy',Laugh:'Laugh',Dance:'Happy',Clap:'Happy',Cheer:'Laugh',Spin:'Happy',Sad:'Sad',Angry:'Angry',Shy:'Shy',Sleep:'Asleep',Flip:'Determined'};
 export function material(tex,d,UT,SOL){
- const m=new T.MeshBasicMaterial({map:tex,vertexColors:true}),u=m.userData.u={uOjo:{value:new T.Vector4(...d.ojo)},uBoca:{value:new T.Vector4(d.boca[0],d.boca[1],d.boca[2]??1,d.boca[3]??1)},uIris:{value:new T.Color(d.iris)},uX0:{value:new T.Vector4},uX1:{value:new T.Vector4},uX2:{value:new T.Vector4},uX3:{value:new T.Vector4},uS:{value:SOL},uLuz:{value:new T.Vector2(1,1)},uCal:CAL,uTi:HORA.uTi,uNo:HORA.uNo,uFa:HORA.uFa};
+ const m=new T.MeshBasicMaterial({map:tex,vertexColors:true}),u=m.userData.u={uOjo:{value:new T.Vector4(...d.ojo)},uBoca:{value:new T.Vector4(d.boca[0],d.boca[1],d.boca[2]??1,d.boca[3]??1)},uIris:{value:new T.Color(d.iris)},uX0:{value:new T.Vector4},uX1:{value:new T.Vector4},uX2:{value:new T.Vector4},uX3:{value:new T.Vector4},uS:{value:SOL},uLuz:{value:new T.Vector2(1,1)},uCal:CAL,uTi:HORA.uTi,uNo:HORA.uNo,uFa:HORA.uFa,uBl:HORA.uBl,uNb:{value:d.ojo[0]*17.3+d.ojo[1]*31.7+(d.boca[0]||0)*7.9}};
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader='attribute vec2 uv1;varying vec2 vF;varying vec3 vNo,vPo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vF=vec2(uv1.x,1.-uv1.y);').replace('#include <project_vertex>','#include <project_vertex>\n vPo=(modelMatrix*vec4(transformed,1.)).xyz;vNo=inverseTransformDirection(transformedNormal,viewMatrix);');
-  s.fragmentShader='varying vec2 vF;varying vec3 vNo,vPo;uniform vec3 uS;uniform vec2 uLuz;uniform float uCal;\n'+LUCES+GLSL+s.fragmentShader.replace('#include <map_fragment>','vec4 tx=texture2D(map,vMapUv);').replace('#include <color_fragment>',`
+  s.fragmentShader='varying vec2 vF;varying vec3 vNo,vPo;uniform vec3 uS;uniform vec2 uLuz;uniform float uCal,uNb;\n'+LUCES+GLSL+s.fragmentShader.replace('#include <map_fragment>','vec4 tx=texture2D(map,vMapUv);').replace('#include <color_fragment>',`
  float gl=clamp(tx.a*2.-1.,0.,1.),ao=vColor.r;vec3 Vw=normalize(cameraPosition-vPo),Nf=normalize(cross(dFdx(vPo),dFdy(vPo)));if(dot(Nf,Vw)<0.)Nf=-Nf;vec3 N=normalize(mix(Nf,normalize(vNo),.62));
- vec3 al=cara(tx.rgb,vF,gl);float nl=dot(N,uS),di=smoothstep(-.18,1.,nl)*uLuz.x;
+ vec3 al=cara(blanca(tx.rgb,vec3(uNb,uNb*1.7,uNb*.6)),vF,gl);float nl=dot(N,uS),di=smoothstep(-.18,1.,nl)*uLuz.x;
  vec3 cielo=mix(vec3(.50,.47,.40),vec3(.70,.82,.98),N.y*.5+.5)*mix(vec3(.62,.50,.50),vec3(1.),ao)*uLuz.y;
  cielo=mix(cielo,mix(vec3(.44,.32,.25),vec3(1.06,.88,.70),N.y*.5+.5)*mix(vec3(.62,.50,.45),vec3(1.),ao)*1.12,uCal);
  vec3 lz=(cielo*.80+vec3(1.12,.94,.70)*di*mix(.55,1.,ao))*uTi+farol(vPo,N)*mix(.6,1.,ao);
  float fr=1.-max(0.,dot(N,Vw)),F=.030+.50*fr*fr*fr*fr;vec3 Rr=reflect(-Vw,normalize(mix(N,normalize(vNo),.55)));vec3 ci=mix(vec3(.50,.55,.36),vec3(.86,.95,1.),smoothstep(-.15,.45,Rr.y));
  float so=smoothstep(.945,.985,dot(Rr,uS))*uLuz.x,ve=smoothstep(.60,.64,Rr.y)*smoothstep(.98,.94,Rr.y)*step(.0,1.)*0.;
  vec3 c=al*lz+gl*(F*ci*uTi*uLuz.y*mix(.4,1.,ao)+so*.38*uTi.x)+al*vec3(1.,.93,.85)*uTi*.26*fr*fr*max(0.,N.y+.35)*uLuz.y;diffuseColor=vec4(c,1.);`)};
- m.customProgramCacheKey=()=>'animal5';return m}
+ m.customProgramCacheKey=()=>'animal6';return m}
 const Qe=new T.Quaternion,E=new T.Euler,v=new T.Vector3,PQ=new T.Quaternion;
 /** la vida de un animal: gesto, parpadeo, mirada, boca con la voz y resortes en orejas y cola */
 export class Vida{

@@ -1,5 +1,5 @@
 // Objetos sueltos: tazas que se rompen, pelotas y terrones. Agarrar, lanzar, apoyar y apilar. Tambien las camaras de los menus.
-import*as T from'three';import{esmalte,poner,emote,esferaCajas}from'./mundo.js?v=a1c02f51';
+import*as T from'three';import{esmalte,poner,emote,esferaCajas}from'./mundo.js?v=18ab62f6';
 const V3=T.Vector3,a=new V3,b=new V3,c=new V3,n0=new V3,q0=new T.Quaternion,bx=new T.Box3,ry=new T.Ray,COL=['#e9685a','#1f9c86','#e6b54a','#3a62cf','#a88be0','#b6d14a'],PEL=['#e9685a','#3a62cf','#e6b54a','#1f9c86'];
 export async function objetos(W){const[D,J]=await Promise.all([fetch('objetos.json').then(r=>r.json()),fetch('puesto.json').then(r=>r.json())]),G={};
   for(const n in D){const d=D[n],k=d.p.length/3,g=new T.BufferGeometry,f=(q,i)=>new T.BufferAttribute(new Float32Array(q),i);g.setAttribute('position',f(d.p,3));g.setAttribute('color',f(d.c.map(v=>v**2.2),3));g.setAttribute('uv',f(d.u,2));g.setAttribute('uv1',f(d.u,2));g.setAttribute('uv2',f(d.h,2));g.setAttribute('color_1',f(Array(k*4).fill(.5),4));g.computeVertexNormals();G[n]=g}

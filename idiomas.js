@@ -372,8 +372,6 @@ moveHelp|Choose your username and a password. You keep everything you have|Eleg�
 moveDo|Keep my account|Conservar mi cuenta|Manter minha conta|Garder mon compte|Mein Konto behalten|Tieni il mio account
 wait_|One moment...|Un momento...|Um momento...|Un instant...|Einen Moment...|Un momento...
 ghost|Ghost|Fantasma|Fantasma|Fantôme|Geist|Fantasma
-ghostOn|It is here|Ya está acá|Já está aqui|Il est là|Er ist da|È qui
-ghostOff|It is gone|Se fue|Foi embora|Il est parti|Er ist weg|Se n\'è andato
 unban|Remove a ban|Sacar un baneo|Remover um banimento|Lever un bannissement|Sperre aufheben|Togli un ban
 unbanned|{0} can play again|{0} puede jugar de nuevo|{0} pode jogar de novo|{0} peut rejouer|{0} darf wieder spielen|{0} può giocare di nuovo
 noUser|Nobody has that username|Nadie tiene ese usuario|Ninguém tem esse usuário|Personne n\'a ce nom|Niemand hat diesen Namen|Nessuno ha quel nome utente

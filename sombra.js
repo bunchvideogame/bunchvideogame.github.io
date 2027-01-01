@@ -1,8 +1,10 @@
 // El fantasma: Rascal todo negro, con los brazos en cruz. Sin efectos: flota y nada mas. Solo lo llama la cuenta bunch. Atraviesa todo, va por un jugador y despues por otro.
 // En una sala lo mueve quien lo llamo; si se va, sigue el que entro primero. Los demas preguntan al servidor si esa sala tiene permiso antes de creerlo.
 // A quien toca lo decide el aparato del tocado.
-import*as T from'three';
+import*as T from'three';import{HORA}from'./cara.js?v=18ab62f6';
 const V3=T.Vector3,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),num=(x,a,b)=>Number.isFinite(x)?cl(x,a,b):0,ZO=['','arcade','laberinto','cocina','esmalte','laboratorio'];
+/** que parte de los colores se queda sin textura mientras esta */
+export const BLANCAS=.55;
 export const TOCA=.78,GRACIA=6;
 /** cuanto dura el baneo, en dias (nunca menos de 3). -1 es para siempre */
 export const CASTIGO=r=>r<.60?3:r<.85?7:r<.97?30:-1;
@@ -15,13 +17,13 @@ export function fantasma(W,{SA,PA,alTocar,volumen=()=>1,jugando=()=>true,duenio=
  // ---- quien esta
  const yo=()=>PA?.yo,todos=()=>{const L=[{id:yo(),t:SA?.t0||0,z:W.zona||'',p:W.pos,yo:true}];if(SA?.codigo)for(const o of SA.lista.values())if(o.n&&typeof o.d?.id==='string')L.push({id:o.d.id.slice(0,6),t:+o.d.t||0,z:ZO.includes(o.d.zn||'')?o.d.zn||'':'?',p:o.pos,o});return L},
   jefe=L=>{const a=L[0];return!L.some(x=>!x.yo&&x.t<a.t)};
- const presas=()=>{const L=todos().filter(x=>x.z!=='?');return duenio()&&L.length>1?L.filter(x=>!x.yo):L},azar=()=>{const L=presas();return L[Math.floor(Math.random()*L.length)]};
+ const presas=()=>{const L=todos().filter(x=>x.z!=='?');return L},azar=()=>{const L=presas();return L[Math.floor(Math.random()*L.length)]};
  /** un lugar cualquiera del mapa, pero nunca encima de alguien */
  const donde=(z,p)=>{for(let i=0;i<40;i++){const a=Math.random()*6.283,r=z?8+Math.random()*7:Math.sqrt(Math.random())*21;if(z)v.set(p.x+Math.cos(a)*r,p.y+.6,p.z+Math.sin(a)*r);else v.set(Math.cos(a)*r,.9+Math.random()*2.2,Math.sin(a)*r);if(Math.hypot(v.x-p.x,v.z-p.z)>(z?7.5:10))break}return v.clone()};
  const suena=()=>{if(!W.ac||!bu||so)return;const A=W.ac,s=A.createBufferSource(),g=A.createGain(),p=A.createStereoPanner?.();s.buffer=bu;s.loop=true;s.loopStart=.12;s.loopEnd=Math.min(bu.duration,7.95);g.gain.value=0;s.connect(g);if(p)g.connect(p).connect(W.sale||A.destination);else g.connect(W.sale||A.destination);s.start(0,.12);so={s,g,p}},
   calla=()=>{if(!so)return;const x=so;so=null;try{x.g.gain.setTargetAtTime(0,W.ac.currentTime,.06);x.s.stop(W.ac.currentTime+.4)}catch(e){}W.volumen?.()};
  const empieza=(z,p,a,t=0,demo=false)=>{F={z,p:p.clone(),a,t,demo,esp:0,visto:performance.now(),sq:0,mudo:false};vis=0;sin=0;trae().catch(()=>{F=null})};
- const termina=()=>{if(!F)return;F=null;fin=5;per.ok=false;per.t=performance.now();calla();if(m){m.visible=false}};
+ const termina=()=>{if(!F)return;F=null;fin=5;per.ok=false;per.t=performance.now();calla();if(m)m.visible=false;HORA.uBl.value=0};
  const G={get hay(){return!!F},get estado(){return F&&{z:F.z,p:F.p.toArray(),a:F.a,t:F.t,vis}},trae,termina,
   /** lo llama a proposito. demo: para mirarlo sin castigo, solo para vos */
   llama(demo=false,p=null){const o=demo?{id:yo(),z:W.zona||'',p:W.pos}:azar();empieza(o.z,p||donde(o.z,o.p),o.id,0,demo);F.mio=true;return F},
@@ -36,16 +38,16 @@ export function fantasma(W,{SA,PA,alTocar,volumen=()=>1,jugando=()=>true,duenio=
    sin=hay?0:sin+dt;if(sin>7){termina();return}
    if(solo&&!jugando()){if(so)so.g.gain.setTargetAtTime(0,W.ac.currentTime,.1);return}
    F.t+=dt;let a=L.find(x=>x.id===F.a);
-   if(F.jefe){if(F.t>(F.demo?90:240)){termina();return}if(!F.demo&&duenio()&&a?.yo&&L.length>1)a=null;if(!a){const o=presas();if(!o.length){termina();return}a=o[Math.floor(Math.random()*o.length)];F.a=a.id;F.t=Math.max(0,F.t-60)}
+   if(F.jefe){if(F.t>(F.demo?90:240)){termina();return}if(!a){const o=presas();if(!o.length){termina();return}a=o[Math.floor(Math.random()*o.length)];F.a=a.id;F.t=Math.max(0,F.t-60)}
     // si su presa se fue a otro lugar, la va a buscar ahi
     if(a.z!==F.z&&a.z!=='?'){if((F.esp+=dt)>3){F.esp=0;F.z=a.z;F.p.copy(donde(a.z,a.p));vis=0}}else F.esp=0}
    else if(!a){let c=1e9;for(const x of L)if(x.z===F.z){const d=x.p.distanceTo(F.p);if(d<c){c=d;a=x}}}
    // ---- se acerca sin apuro y sin parar; cada vez un poco mas rapido. Corriendo te escapas, caminando no
    const va=Math.min(3.9,2.35+F.t*.011);if(a&&a.z===F.z){q.copy(a.p);q.y+=.12;const d=q.sub(F.p),l=d.length();/* recien aparecido se queda mirando */if(l>(vis<GRACIA&&F.z===(W.zona||'')?2.8:.05))F.p.addScaledVector(d,Math.min(1,va*dt/l))}
-   const aca=F.z===(W.zona||'');if(!m){return}m.visible=aca;const d=aca?Math.hypot(F.p.x-W.pos.x,F.p.z-W.pos.z):99,dy=Math.abs(F.p.y-W.pos.y-.12);
+   const aca=F.z===(W.zona||'');if(!m){return}m.visible=aca;/* mientras esta, muchas texturas se ven blancas */HORA.uBl.value=aca?BLANCAS:0;const d=aca?Math.hypot(F.p.x-W.pos.x,F.p.z-W.pos.z):99,dy=Math.abs(F.p.y-W.pos.y-.12);
    if(aca){vis+=dt;m.position.copy(F.p);m.position.y+=.55+Math.sin(u.t.value*1.5)*.13;const y=a&&a.z===F.z?Math.atan2(a.p.x-F.p.x,a.p.z-F.p.z):m.rotation.y;let g=y-m.rotation.y;g=Math.atan2(Math.sin(g),Math.cos(g));m.rotation.y+=g*Math.min(1,dt*4);}
    // ---- su voz, sin parar
    if(G.crudo&&W.ac&&!bu){const c=G.crudo;G.crudo=null;W.ac.decodeAudioData(c).then(b=>bu=b).catch(()=>{})}suena();if(so){const t=W.ac.currentTime,n=aca?cl(1-d/24,0,1):0;so.g.gain.setTargetAtTime(aca&&W.on!==false?volumen()*(.16+1.9*n*n*n):0,t,.12);if(so.p&&d>.01){const dx=F.p.x-W.pos.x,dz=F.p.z-W.pos.z;so.p.pan.setTargetAtTime(cl((dx*Math.cos(W.az)-dz*Math.sin(W.az))/Math.max(1.5,d),-1,1)*.75,t,.1)}}
    // ---- te toca
-   if(aca&&vis>GRACIA&&d<TOCA&&dy<1.5&&W.P){if(!F.demo&&duenio()){/* a quien lo llama no lo banea: solo desaparece */if(L.length===1)termina();return}const demo=F.demo;F.mudo=true;alTocar(demo?0:CASTIGO(Math.random()));if(solo)termina();else{calla();m.visible=false}}}};
+   if(aca&&vis>GRACIA&&d<TOCA&&dy<1.5&&W.P){const demo=F.demo;F.mudo=true;alTocar(demo?0:CASTIGO(Math.random()));if(solo)termina();else{calla();m.visible=false}}}};
  return G}
