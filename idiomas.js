@@ -338,6 +338,20 @@ dSpace|Space: nothing falls. Hold Jump to float up|Espacio: nada se cae. Manten�
 l_hola|Welcome to the Lab! Press anything|¡Bienvenido al Laboratorio! Apretá lo que quieras|Boas-vindas ao Laboratório! Aperte o que quiser|Bienvenue au Labo ! Appuie sur tout ce que tu veux|Willkommen im Labor! Drück, was du willst|Ecco il Laboratorio! Premi quello che vuoi
 lighter|The game closed by itself last time. Now it runs lighter|La última vez el juego se cerró solo. Ahora va más liviano|Da última vez o jogo fechou sozinho. Agora está mais leve|La dernière fois, le jeu s'est fermé tout seul. Il est maintenant plus léger|Letztes Mal hat sich das Spiel selbst beendet. Jetzt läuft es leichter|L'ultima volta il gioco si è chiuso da solo. Ora è più leggero
 lastProb|Last problems|Últimos problemas|Últimos problemas|Derniers problèmes|Letzte Probleme|Ultimi problemi
+chat|Chat|Chat|Chat|Chat|Chat|Chat
+chatSay|Say something|Escribí algo|Escreva algo|Écris quelque chose|Schreib etwas|Scrivi qualcosa
+chatSend|Send|Enviar|Enviar|Envoyer|Senden|Invia
+chatFast|Wait a second|Esperá un segundo|Espere um segundo|Attends une seconde|Warte eine Sekunde|Aspetta un secondo
+chatSolo|Only you can see it. Open Friends to play with someone|Solo lo ves vos. Abrí Amigos para jugar con alguien|Só você vê. Abra Amigos para jogar com alguém|Toi seul le vois. Ouvre Amis pour jouer avec quelqu'un|Nur du siehst das. Öffne Freunde, um mit jemandem zu spielen|Lo vedi solo tu. Apri Amici per giocare con qualcuno
+chatOn|Text chat|Chat de texto|Chat de texto|Chat écrit|Textchat|Chat scritta
+chatHelp|Messages vanish in a few seconds and are never saved. Bad words and phone numbers turn into ####|Los mensajes se van en unos segundos y no se guardan. Las malas palabras y los teléfonos se cambian por ####|As mensagens somem em segundos e não são salvas. Palavrões e telefones viram ####|Les messages disparaissent en quelques secondes et ne sont pas gardés. Gros mots et téléphones deviennent ####|Nachrichten verschwinden nach Sekunden und werden nie gespeichert. Schimpfwörter und Telefonnummern werden zu ####|I messaggi spariscono in pochi secondi e non si salvano. Parolacce e numeri di telefono diventano ####
+caught|It got you|Te atrapó|Ele te pegou|Il t\'a eu|Es hat dich|Ti ha preso
+banBack|You can come back in|Podés volver en|Você pode voltar em|Tu peux revenir dans|Du darfst zurück in|Puoi tornare tra
+banEver|You can never come back|No podés volver nunca más|Você nunca mais pode voltar|Tu ne peux plus jamais revenir|Du darfst nie wieder zurück|Non puoi tornare mai più
+banOver|You can come back now|Ya podés volver|Você já pode voltar|Tu peux revenir|Du darfst wieder rein|Ora puoi tornare
+banDemo|This was only a preview. You are not banned|Esto era solo una vista previa. No estás baneado|Isto foi só uma prévia. Você não foi banido|Ce n\'était qu\'un aperçu. Tu n\'es pas banni|Das war nur eine Vorschau. Du bist nicht gesperrt|Era solo un\'anteprima. Non sei bannato
+banDays|{0} days|{0} días|{0} dias|{0} jours|{0} Tage|{0} giorni
+tookOut|It took {0}|Se llevó a {0}|Levou {0}|Il a emporté {0}|Es hat {0} geholt|Ha preso {0}
 l_off|Get off|Bajar|Descer|Descendre|Absteigen|Scendi
 l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
 l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
