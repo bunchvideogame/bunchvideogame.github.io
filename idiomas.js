@@ -1,6 +1,32 @@
 // Textos que ve el jugador. {0} {1} {2} son numeros o nombres. Falta una frase: se usa la de ingles
 export const IDIOMAS={en:'English',es:'Español',pt:'Português',fr:'Français',de:'Deutsch',it:'Italiano'};
-const F=`account|Account|Cuenta|Conta|Compte|Konto|Account
+const F=`exT|Invite 3 friends|Invitá a 3 amigos|Convide 3 amigos|Invite 3 amis|Lade 3 Freunde ein|Invita 3 amici
+exP|When 3 friends create an account with your link, you pick 3 of these 5. You can\'t buy them in the shop.|Cuando 3 amigos se crean una cuenta con tu link, elegís 3 de estos 5. No se venden en la tienda.|Quando 3 amigos criarem uma conta com o seu link, você escolhe 3 destes 5. Eles não são vendidos na loja.|Quand 3 amis créent un compte avec ton lien, tu choisis 3 de ces 5. Ils ne sont pas en vente à la boutique.|Wenn 3 Freunde mit deinem Link ein Konto erstellen, wählst du 3 von diesen 5. Im Laden gibt es sie nicht.|Quando 3 amici creano un account con il tuo link, scegli 3 di questi 5. Non si vendono nel negozio.
+exN|{0} of 3 friends|{0} de 3 amigos|{0} de 3 amigos|{0} amis sur 3|{0} von 3 Freunden|{0} amici su 3
+exNeed|First create an account, so we can count your friends.|Primero creá una cuenta, así contamos a tus amigos.|Primeiro crie uma conta, para contarmos os seus amigos.|Crée d\'abord un compte, pour qu\'on compte tes amis.|Erstelle zuerst ein Konto, damit wir deine Freunde zählen können.|Prima crea un account, così contiamo i tuoi amici.
+exShare|Share my link|Compartir mi link|Compartilhar meu link|Partager mon lien|Meinen Link teilen|Condividi il mio link
+exMsg|Play BUNCH! with me. Create your account with my link:|Jugá a BUNCH! conmigo. Creá tu cuenta con mi link:|Jogue BUNCH! comigo. Crie sua conta com o meu link:|Joue à BUNCH! avec moi. Crée ton compte avec mon lien :|Spiel BUNCH! mit mir. Erstelle dein Konto mit meinem Link:|Gioca a BUNCH! con me. Crea il tuo account con il mio link:
+exOnce|Each device counts once.|Cada aparato cuenta una sola vez.|Cada aparelho conta uma vez só.|Chaque appareil compte une seule fois.|Jedes Gerät zählt nur einmal.|Ogni dispositivo conta una volta sola.
+exPick|Pick your 3|Elegí tus 3|Escolha os seus 3|Choisis tes 3|Wähle deine 3|Scegli i tuoi 3
+exPickP|Your 3 friends joined! Tap the ones you want: {0} of 3.|¡Ya se sumaron tus 3 amigos! Tocá los que querés: {0} de 3.|Seus 3 amigos entraram! Toque nos que você quer: {0} de 3.|Tes 3 amis sont là ! Touche ceux que tu veux : {0} sur 3.|Deine 3 Freunde sind dabei! Tippe an, was du willst: {0} von 3.|I tuoi 3 amici ci sono! Tocca quelli che vuoi: {0} su 3.
+exDo|Get these 3|Quiero estos 3|Quero estes 3|Je prends ces 3|Diese 3 nehmen|Prendo questi 3
+exSure|You can\'t change them later.|Después no se pueden cambiar.|Depois não dá para trocar.|Tu ne pourras plus les changer.|Du kannst sie später nicht mehr tauschen.|Dopo non si possono cambiare.
+exYes|Yes, these 3|Sí, estos 3|Sim, estes 3|Oui, ces 3|Ja, diese 3|Sì, questi 3
+exHave|Your exclusives|Tus exclusivos|Seus exclusivos|Tes exclusifs|Deine Exklusiven|I tuoi esclusivi
+exHaveP|Tap one to wear it.|Tocá uno para ponértelo.|Toque em um para usar.|Touche-en un pour le porter.|Tippe eins an, um es zu tragen.|Toccane uno per indossarlo.
+exShop|Exclusive: invite 3 friends|Exclusivos: invitá a 3 amigos|Exclusivos: convide 3 amigos|Exclusifs : invite 3 amis|Exklusiv: lade 3 Freunde ein|Esclusivi: invita 3 amici
+exOne|A friend joined with your link! {0} of 3|¡Un amigo se sumó con tu link! {0} de 3|Um amigo entrou com o seu link! {0} de 3|Un ami est arrivé avec ton lien ! {0} sur 3|Ein Freund ist über deinen Link dabei! {0} von 3|Un amico è arrivato con il tuo link! {0} su 3
+exDone|Your 3 friends joined! Open the shop to pick your 3|¡Ya se sumaron tus 3 amigos! Abrí la tienda y elegí tus 3|Seus 3 amigos entraram! Abra a loja e escolha os seus 3|Tes 3 amis sont là ! Ouvre la boutique et choisis tes 3|Deine 3 Freunde sind dabei! Öffne den Laden und wähle deine 3|I tuoi 3 amici ci sono! Apri il negozio e scegli i tuoi 3
+exFrom|A friend invited you. Create your account here and it counts for them.|Te invitó un amigo. Creá tu cuenta acá y le suma.|Um amigo convidou você. Crie sua conta aqui e conta para ele.|Un ami t\'a invité. Crée ton compte ici et ça compte pour lui.|Ein Freund hat dich eingeladen. Erstelle hier dein Konto, dann zählt es für ihn.|Ti ha invitato un amico. Crea qui il tuo account e vale per lui.
+exLater|Later|Después|Depois|Plus tard|Später|Più tardi
+invFew|Not 3 friends yet|Todavía no son 3 amigos|Ainda não são 3 amigos|Pas encore 3 amis|Noch keine 3 Freunde|Non sono ancora 3 amici
+invPick|Pick exactly 3|Elegí justo 3|Escolha exatamente 3|Choisis-en exactement 3|Wähle genau 3|Scegline esattamente 3
+Volcano Hat|Volcano Hat|Gorro Volcán|Chapéu Vulcão|Chapeau Volcan|Vulkanhut|Cappello Vulcano
+Galaxy Goggles|Galaxy Goggles|Gafas Galaxia|Óculos Galáxia|Lunettes Galaxie|Galaxiebrille|Occhiali Galassia
+Solar System|Solar System|Sistema Solar|Sistema Solar|Système Solaire|Sonnensystem|Sistema Solare
+Dragon Wings|Dragon Wings|Alas de Dragón|Asas de Dragão|Ailes de Dragon|Drachenflügel|Ali di Drago
+Rocket Pack|Rocket Pack|Mochila Cohete|Mochila Foguete|Sac Fusée|Raketenrucksack|Zaino Razzo
+account|Account|Cuenta|Conta|Compte|Konto|Account
 signUp|Create account|Crear cuenta|Criar conta|Créer un compte|Konto erstellen|Crea account
 logIn|Log in|Entrar|Entrar|Se connecter|Anmelden|Accedi
 logOut|Log out|Cerrar sesión|Sair da conta|Se déconnecter|Abmelden|Esci

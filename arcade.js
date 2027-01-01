@@ -1,10 +1,10 @@
 // El Arcade: un salon con mini bar, mesas, dos pistas de bowling, pista de baile y rocola. Sus tres puertas llevan a los lugares para jugar: el laberinto, la cocina gigante y la torre del esmalte.
-import*as T from'three';import{MeshBVH}from'three-mesh-bvh';import{fino,desempaca,emote,poner,DUR,CASA}from'./mundo.js?v=e99d7c60';
+import*as T from'three';import{MeshBVH}from'three-mesh-bvh';import{fino,desempaca,emote,poner,DUR,CASA}from'./mundo.js?v=630853a4';
 const V3=T.Vector3,OX=80,v=new V3,w=new V3,Y=new V3(0,1,0),qa=new T.Quaternion,m4=new T.Matrix4,U=p=>new V3(p[0]+OX,p[2]||0,-p[1]),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const JUEGOS=['BOWL','HIDE','TAG','FREEZE','SPLAT','HUNT','RISE'],NOMBRE={BOWL:'Bowling',HIDE:'Hide & Seek',TAG:'Tag',FREEZE:'Freeze Tag',SPLAT:'Splat Tag',HUNT:'Cup Hunt',RISE:'Floor is Glaze'};
 export const TRAGOS=['Strawberry Shake','Hot Cocoa','Lemonade','Berry Soda','Bubble Tea','Sunset Fizz'],TEMAS=[['arcade','Arcade Nights'],['menu','Bunch Theme'],['pueblo','Kiln Hill'],['noche','Lantern Song'],['juego','Quick Hands'],['laberinto','Which Way?'],['cocina','Little Kitchen'],['torre','Up, Up, Up'],['escondite','Shh!'],['corrida','Catch Me!']];
 const PUERTA={MAZE:'laberinto',KITCHEN:'cocina',GLAZE:'esmalte'},CTI=['#ef6a94','#a8663c','#f6c840','#45a6f2','#a78bfa','#f0834a'];
-import{laboratorio}from'./labo.js?v=e99d7c60';
+import{laboratorio}from'./labo.js?v=630853a4';
 export function arcade(W,{A,guarda,premio,sala}){const son=(...a)=>W.son?.(...a),R={ok:false,mejor:{},gente:()=>[],zonas:{}};let ant=null,Zo=null,GE=null,H=null;const MA={};let msg=null,mt=0,sit=null,ef=null;
  const mat=h=>MA[h]??=(()=>{const m=fino(W.o,'adentro');m.color.set(h);return m})(),malla=(n,h='#ffffff')=>new T.Mesh(GE[n],mat(h));R.malla=malla;R.mat=mat;R.U=U;
  R.mejor=A.arcade??={};

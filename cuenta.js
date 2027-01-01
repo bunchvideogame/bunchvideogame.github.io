@@ -17,12 +17,12 @@ const API=window.BUNCH_API||{u:'https://hpoqwuktmkkhjvbgipxy.supabase.co',k:'sb_
 async function pide(f,b,o={}){const c=new AbortController,t=setTimeout(()=>c.abort(),o.ms||12000);try{const r=await fetch(API.u+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:API.k,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,keepalive:!!o.ult,cache:'no-store'});if(!r.ok)return{e:'noServer'};return await r.json()}catch(e){return{e:'noServer'}}finally{clearTimeout(t)}}
 let S=(()=>{try{const x=JSON.parse(localStorage.getItem(SE)||'null');return x&&/^[0-9a-f]{64}$/.test(x.t)?x:null}catch(e){return null}})(),reloj=0,yendo=null;
 const luego=ms=>{reloj||=setTimeout(()=>{reloj=0;empuja()},ms)};
-const ponS=()=>{try{S?localStorage.setItem(SE,JSON.stringify(S)):localStorage.removeItem(SE);return true}catch(e){return false}},abre=(r,j)=>{S={t:r.t,n:r.n,a:r.a,v:r.v,o:!!r.o,d:r.d,j:r.j??j??{},suc:0};return ponS()};
+const ponS=()=>{try{S?localStorage.setItem(SE,JSON.stringify(S)):localStorage.removeItem(SE);return true}catch(e){return false}},abre=(r,j)=>{S={t:r.t,n:r.n,a:r.a,v:r.v,o:!!r.o,d:r.d,p:r.p||[],j:r.j??j??{},suc:0};try{localStorage.setItem('bunch-tuvo','1')}catch(e){}return ponS()};
 /** avisos para la pagina: alCambiar(j) cuando otro aparato guardo algo mas nuevo, alSalir() cuando la sesion ya no vale */
 export const avisa={alCambiar(){},alSalir(){}};
-export const hay=()=>{const d=lee(),y=S?{n:S.n,a:S.a,j:S.j,o:S.o,d:S.d,on:true}:d.ya&&d.u[d.ya]?d.u[d.ya]:null;return{ya:y,cuantas:Object.keys(d.u).length+(S?1:0),nombres:Object.values(d.u).map(x=>x.n)}};
+export const hay=()=>{const d=lee(),y=S?{n:S.n,a:S.a,j:S.j,o:S.o,d:S.d,p:S.p||[],on:true}:d.ya&&d.u[d.ya]?d.u[d.ya]:null;return{ya:y,cuantas:Object.keys(d.u).length+(S?1:0),nombres:Object.values(d.u).map(x=>x.n)}};
 /** crea la cuenta en internet. k es la clave para reclamar un nombre reservado. Si habia una cuenta vieja en el aparato, queda reemplazada */
-export async function crear(u,c,ap,juego,k=null){const e=reglas.usuario(u)||reglas.clave(c)||reglas.apodo(ap);if(e)return e;if(c.toLowerCase().includes(u.toLowerCase()))return'passUser';if(new TextEncoder().encode(c).length>72)return'passRule';const j=JSON.parse(JSON.stringify(juego)),r=await pide('crear_cuenta',{u,c,a:ap.trim(),j,k});if(r.e)return r.e;const d=lee();if(d.ya){delete d.u[d.ya];d.ya='';pon(d)}return abre(r,j)?'':'noSave'}
+export async function crear(u,c,ap,juego,k=null){const e=reglas.usuario(u)||reglas.clave(c)||reglas.apodo(ap);if(e)return e;if(c.toLowerCase().includes(u.toLowerCase()))return'passUser';if(new TextEncoder().encode(c).length>72)return'passRule';const j=JSON.parse(JSON.stringify(juego)),r=await pide('crear_cuenta',{u,c,a:ap.trim(),j,k});if(r.e)return r.e;const d=lee();if(d.ya){delete d.u[d.ya];d.ya='';pon(d)}const l=abre(r,j);await vine();return l?'':'noSave'}
 /** entra con una cuenta de internet. Si no existe ahi pero si en este aparato (las viejas), entra a esa para poder pasarla */
 export async function entrar(u,c){u=String(u);const r=await pide('entrar_cuenta',{u,c:c||''});if(r.e){if(r.e==='badLogin'){const d=lee(),x=d.u[u.toLowerCase()];if(x&&await huella(c||'',x.s,x.v)===x.h){d.ya=u.toLowerCase();return pon(d)?'':'noSave'}}return r.e}if(r.b){pide('cerrar_sesion',{t:r.t});return'accBanned'}const d=lee();d.ya='';pon(d);return abre(r)?'':'noSave'}
 export async function salir(){if(S){const t=S.t;if(S.suc)await empuja();S=null;ponS();pide('cerrar_sesion',{t},{ult:true});return}const d=lee();d.ya='';pon(d)}
@@ -31,12 +31,23 @@ export const graba=j=>{if(S){S.j=JSON.parse(JSON.stringify(j));S.suc=(S.suc||0)+
 export function empuja(ult=false){if(!S?.suc)return Promise.resolve();if(yendo)return ult?yendo.then(()=>empuja(true)):yendo;clearTimeout(reloj);reloj=0;const s=S,n=S.suc;const p=(async()=>{const r=await pide('guardar_juego',{t:s.t,j:s.j,v:s.v},{ult});if(S!==s)return;if(r.v&&!r.e){s.v=r.v;s.suc=s.suc===n?0:s.suc-n;ponS();if(s.suc)luego(20000)}else if(r.e==='vieja'){Object.assign(s,{v:r.v,j:r.j,suc:0});ponS();avisa.alCambiar(r.j)}else if(r.e==='noSession'){S=null;ponS();avisa.alSalir()}else luego(30000)})().finally(()=>{if(yendo===p)yendo=null});yendo=p;return p}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)empuja(true)});addEventListener('pagehide',()=>empuja(true));addEventListener('online',()=>empuja());
 /** al abrir el juego: trae lo ultimo de la cuenta. Devuelve null si no hay sesion, {e} si no se pudo, o {b} con el baneo */
-export async function refresca(ms){if(!S){pide('hola',{},{ms:6000});return null}const s=S,r=await pide('ver_cuenta',{t:s.t},{ms});if(S!==s)return null;if(r.e==='noSession'){S=null;ponS();return null}if(r.e)return r;Object.assign(s,{n:r.n,a:r.a,o:!!r.o,d:r.d});if(s.suc&&r.v===s.v)empuja();else{s.v=r.v;s.j=r.j;s.suc=0}ponS();return{b:r.b||null}}
+export async function refresca(ms){if(!S){pide('hola',{},{ms:6000});return null}const s=S,r=await pide('ver_cuenta',{t:s.t},{ms});if(S!==s)return null;if(r.e==='noSession'){S=null;ponS();return null}if(r.e)return r;Object.assign(s,{n:r.n,a:r.a,o:!!r.o,d:r.d,p:r.p||s.p||[]});if(s.suc&&r.v===s.v)empuja();else{s.v=r.v;s.j=r.j;s.suc=0}ponS();return{b:r.b||null}}
 export async function cambiaApodo(a){const e=reglas.apodo(a);if(e)return e;if(S){const s=S,r=await pide('cambiar_apodo',{t:s.t,a:a.trim()});if(r.e)return r.e;s.a=r.a;return ponS()?'':'noSave'}const d=lee();if(!d.u[d.ya])return'noSave';d.u[d.ya].a=a.trim();return pon(d)?'':'noSave'}
 export async function cambiaClave(v,n){const e=reglas.clave(n);if(e)return e;if(!S)return'noSave';if(n.toLowerCase().includes(S.n.toLowerCase()))return'passUser';const r=await pide('cambiar_clave',{t:S.t,vieja:v,nueva:n});return r.e||''}
 export async function borra(c){if(!S)return'noSave';const r=await pide('borrar_cuenta',{t:S.t,c});if(r.e)return r.e;S=null;ponS();return''}
 /** tira la cuenta vieja de este aparato sin pasarla */
 export const olvida=()=>{const d=lee();delete d.u[d.ya];d.ya='';pon(d)};
+// ---- invitar amigos: el enlace lleva un codigo (?from=...). Cuenta cuando alguien nuevo crea su cuenta con el
+const DE='bunch-de',mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){return''}};
+const aparato=()=>{let a=mem('bunch-apar');if(!/^[0-9a-f]{12}$/.test(a||'')){a=hx(crypto.getRandomValues(new Uint8Array(6)));mem('bunch-apar',a)}return a};
+/** guarda por que enlace llego, hasta que se haga la cuenta. Si en este aparato ya hubo una cuenta, no cuenta */
+export const llego=c=>{c=String(c||'').toLowerCase();if(/^[a-z0-9]{7}$/.test(c)&&!S&&!mem('bunch-tuvo'))mem(DE,c)};
+export const invitado=()=>!S&&!!mem(DE);
+/** le avisa al servidor. Si no hay internet queda para la proxima */
+export async function vine(){const c=mem(DE);if(!c||!S)return;const r=await pide('vine_de',{t:S.t,c,ap:aparato()});if(!['noServer','waitMany'].includes(r.e))mem(DE,null)}
+/** {c: mi codigo, n: amigos que ya se sumaron, p: exclusivos que tengo} o {e} */
+export async function invitacion(){if(!S)return{e:'noSession'};const s=S;await vine();const r=await pide('mi_invitacion',{t:s.t,ap:aparato()});if(r.e||S!==s)return r.e?r:{e:'noSession'};s.p=r.p;ponS();return r}
+export async function eligePremios(l){if(!S)return{e:'noSession'};const s=S,r=await pide('elegir_premios',{t:s.t,l});if(!r.e&&S===s){s.p=r.p;ponS()}return r}
 // ---- baneos y fantasma
 export const atrapado=(d,m)=>S?pide('atrapado',{t:S.t,d,m},{ult:true}):Promise.resolve(null);
 export const perdona=k=>S?pide('perdonar',{t:S.t,k}):Promise.resolve(null);
