@@ -8,4 +8,5 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS -X POST https://hpoqwuktmkkhjvbgipxy.supabase.co/rest/v1/rpc/hola -H 'apikey: sb_publishable_5V8k4X2t0Lq26uALIaG96g_-HrcWTIY' -H 'Content-Type: application/json' -d '{}'
+      - run: |
+          curl -fsS -X POST https://hpoqwuktmkkhjvbgipxy.supabase.co/rest/v1/rpc/hola -H 'apikey: sb_publishable_5V8k4X2t0Lq26uALIaG96g_-HrcWTIY' -H 'Content-Type: application/json' -d '{}'
