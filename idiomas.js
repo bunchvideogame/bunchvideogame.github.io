@@ -345,13 +345,23 @@ chatFast|Wait a second|Esperá un segundo|Espere um segundo|Attends une seconde|
 chatSolo|Only you can see it. Open Friends to play with someone|Solo lo ves vos. Abrí Amigos para jugar con alguien|Só você vê. Abra Amigos para jogar com alguém|Toi seul le vois. Ouvre Amis pour jouer avec quelqu'un|Nur du siehst das. Öffne Freunde, um mit jemandem zu spielen|Lo vedi solo tu. Apri Amici per giocare con qualcuno
 chatOn|Text chat|Chat de texto|Chat de texto|Chat écrit|Textchat|Chat scritta
 chatHelp|Messages vanish in a few seconds and are never saved. Bad words and phone numbers turn into ####|Los mensajes se van en unos segundos y no se guardan. Las malas palabras y los teléfonos se cambian por ####|As mensagens somem em segundos e não são salvas. Palavrões e telefones viram ####|Les messages disparaissent en quelques secondes et ne sont pas gardés. Gros mots et téléphones deviennent ####|Nachrichten verschwinden nach Sekunden und werden nie gespeichert. Schimpfwörter und Telefonnummern werden zu ####|I messaggi spariscono in pochi secondi e non si salvano. Parolacce e numeri di telefono diventano ####
-caught|It got you|Te atrapó|Ele te pegou|Il t\'a eu|Es hat dich|Ti ha preso
-banBack|You can come back in|Podés volver en|Você pode voltar em|Tu peux revenir dans|Du darfst zurück in|Puoi tornare tra
-banEver|You can never come back|No podés volver nunca más|Você nunca mais pode voltar|Tu ne peux plus jamais revenir|Du darfst nie wieder zurück|Non puoi tornare mai più
-banOver|You can come back now|Ya podés volver|Você já pode voltar|Tu peux revenir|Du darfst wieder rein|Ora puoi tornare
-banDemo|This was only a preview. You are not banned|Esto era solo una vista previa. No estás baneado|Isto foi só uma prévia. Você não foi banido|Ce n\'était qu\'un aperçu. Tu n\'es pas banni|Das war nur eine Vorschau. Du bist nicht gesperrt|Era solo un\'anteprima. Non sei bannato
-banDays|{0} days|{0} días|{0} dias|{0} jours|{0} Tage|{0} giorni
-tookOut|It took {0}|Se llevó a {0}|Levou {0}|Il a emporté {0}|Es hat {0} geholt|Ha preso {0}
+banT|You have been banned|Te banearon|Você foi banido|Tu as été banni|Du wurdest gesperrt|Sei stato bannato
+banR|Reason|Motivo|Motivo|Motif|Grund|Motivo
+banL|Length|Duración|Duração|Durée|Dauer|Durata
+banE|Ends|Termina|Termina|Fin|Endet|Termina
+banD|{0} days|{0} días|{0} dias|{0} jours|{0} Tage|{0} giorni
+banP|Permanent|Permanente|Permanente|Permanent|Dauerhaft|Permanente
+banOver|Your ban has ended|Tu baneo terminó|Seu banimento terminou|Ton bannissement est terminé|Deine Sperre ist vorbei|Il tuo ban è finito
+banDemo|Preview. You are not really banned|Vista previa. No estás baneado de verdad|Prévia. Você não foi banido de verdade|Aperçu. Tu n\'es pas vraiment banni|Vorschau. Du bist nicht wirklich gesperrt|Anteprima. Non sei bannato davvero
+wasBan|{0} was banned|Banearon a {0}|{0} foi banido|{0} a été banni|{0} wurde gesperrt|{0} è stato bannato
+mo0|Exploiting|Uso de exploits|Uso de exploits|Utilisation d\'exploits|Ausnutzen von Fehlern|Uso di exploit
+mo1|Suspicious activity|Actividad sospechosa|Atividade suspeita|Activité suspecte|Verdächtige Aktivität|Attività sospetta
+mo2|Breaking the game rules|Romper las reglas del juego|Quebrar as regras do jogo|Non-respect des règles du jeu|Verstoß gegen die Spielregeln|Violazione delle regole del gioco
+mo3|Spam|Spam|Spam|Spam|Spam|Spam
+mo4|Using a modified version of the game|Usar una versión modificada del juego|Usar uma versão modificada do jogo|Utilisation d\'une version modifiée du jeu|Nutzung einer veränderten Spielversion|Uso di una versione modificata del gioco
+mo5|Unauthorized access|Acceso no autorizado|Acesso não autorizado|Accès non autorisé|Unbefugter Zugriff|Accesso non autorizzato
+mo6|Inappropriate behavior|Comportamiento inapropiado|Comportamento inadequado|Comportement inapproprié|Unangemessenes Verhalten|Comportamento inappropriato
+mo7|No reason given|Sin motivo|Sem motivo|Aucun motif|Kein Grund angegeben|Nessun motivo
 l_off|Get off|Bajar|Descer|Descendre|Absteigen|Scendi
 l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
 l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
