@@ -11,7 +11,6 @@ password2|Repeat the password|Repetí la contraseña|Repita a senha|Répète le 
 nickname|Nickname|Apodo|Apelido|Surnom|Spitzname|Soprannome
 nickHelp|Everyone in the room sees it. Don\'t use your real name|Lo ve toda la sala. No uses tu nombre real|Todos na sala veem. Não use seu nome real|Toute la salle le voit. N\'utilise pas ton vrai nom|Alle im Raum sehen ihn. Nimm nicht deinen echten Namen|Lo vedono tutti nella stanza. Non usare il tuo vero nome
 passHelp|There is no way to recover it. Write it down with an adult|No se puede recuperar. Anotala con un adulto|Não dá para recuperar. Anote com um adulto|Impossible de le récupérer. Note-le avec un adulte|Es kann nicht wiederhergestellt werden. Schreib es mit einem Erwachsenen auf|Non si può recuperare. Scrivila con un adulto
-onDevice|This account lives on this device|Esta cuenta vive en este aparato|Esta conta fica neste aparelho|Ce compte reste sur cet appareil|Dieses Konto bleibt auf diesem Gerät|Questo account resta su questo dispositivo
 hello|Hi, {0}!|¡Hola, {0}!|Oi, {0}!|Salut, {0} !|Hallo, {0}!|Ciao, {0}!
 userRule|The username needs 3 to 16 letters, numbers or _|El usuario lleva de 3 a 16 letras, números o _|O usuário leva de 3 a 16 letras, números ou _|Le nom d\'utilisateur : 3 à 16 lettres, chiffres ou _|Benutzername: 3 bis 16 Buchstaben, Zahlen oder _|Il nome utente ha da 3 a 16 lettere, numeri o _
 passRule|The password needs at least 6 characters|La contraseña lleva 6 caracteres o más|A senha precisa de pelo menos 6 caracteres|Le mot de passe : 6 caractères minimum|Das Passwort braucht mindestens 6 Zeichen|La password ha almeno 6 caratteri
@@ -22,7 +21,6 @@ badWord|Pick another word, please|Elegí otra palabra, por favor|Escolha outra p
 userTaken|That username is already used|Ese usuario ya existe|Esse usuário já existe|Ce nom est déjà pris|Der Name ist schon vergeben|Nome utente già usato
 badLogin|Wrong username or password|Usuario o contraseña incorrectos|Usuário ou senha incorretos|Nom ou mot de passe incorrect|Benutzername oder Passwort falsch|Nome utente o password errati
 badPass|That is not your password|Esa no es tu contraseña|Essa não é sua senha|Ce n\'est pas ton mot de passe|Das ist nicht dein Passwort|Non è la tua password
-waitLogin|Too many tries. Wait 30 seconds|Demasiados intentos. Esperá 30 segundos|Muitas tentativas. Espere 30 segundos|Trop d\'essais. Attends 30 secondes|Zu viele Versuche. Warte 30 Sekunden|Troppi tentativi. Aspetta 30 secondi
 noSave|This browser doesn\'t let the game save|Este navegador no deja guardar el juego|Este navegador não deixa salvar o jogo|Ce navigateur empêche la sauvegarde|Dieser Browser erlaubt kein Speichern|Questo browser non permette di salvare
 newPass|New password|Contraseña nueva|Nova senha|Nouveau mot de passe|Neues Passwort|Nuova password
 oldPass|Current password|Contraseña actual|Senha atual|Mot de passe actuel|Aktuelles Passwort|Password attuale
@@ -362,6 +360,24 @@ mo4|Using a modified version of the game|Usar una versión modificada del juego|
 mo5|Unauthorized access|Acceso no autorizado|Acesso não autorizado|Accès non autorisé|Unbefugter Zugriff|Accesso non autorizzato
 mo6|Inappropriate behavior|Comportamiento inapropiado|Comportamento inadequado|Comportement inapproprié|Unangemessenes Verhalten|Comportamento inappropriato
 mo7|No reason given|Sin motivo|Sem motivo|Aucun motif|Kein Grund angegeben|Nessun motivo
+onDevice|This account works on any device|Esta cuenta funciona en cualquier aparato|Esta conta funciona em qualquer aparelho|Ce compte marche sur tous les appareils|Dieses Konto funktioniert auf jedem Gerät|Questo account funziona su ogni dispositivo
+waitLogin|Too many tries. Wait 10 minutes|Demasiados intentos. Esperá 10 minutos|Muitas tentativas. Espere 10 minutos|Trop d\'essais. Attends 10 minutes|Zu viele Versuche. Warte 10 Minuten|Troppi tentativi. Aspetta 10 minuti
+waitMany|Too many times. Try again in an hour|Demasiadas veces. Probá de nuevo en una hora|Muitas vezes. Tente de novo em uma hora|Trop de fois. Réessaie dans une heure|Zu oft. Versuch es in einer Stunde noch einmal|Troppe volte. Riprova tra un\'ora
+noServer|Accounts can\'t be reached right now. Check your internet|No pude llegar a las cuentas. Revisá tu internet|Não consegui chegar às contas. Verifique a internet|Les comptes sont injoignables. Vérifie ta connexion|Die Konten sind nicht erreichbar. Prüfe dein Internet|Gli account non sono raggiungibili. Controlla internet
+noSession|Log in again|Volvé a entrar|Entre de novo|Reconnecte-toi|Melde dich neu an|Accedi di nuovo
+nickTaken|That nickname belongs to someone else|Ese apodo es de otra persona|Esse apelido é de outra pessoa|Ce surnom est à quelqu\'un d\'autre|Der Spitzname gehört jemand anderem|Quel soprannome è di qualcun altro
+accBanned|This account is banned|Esta cuenta está baneada|Esta conta está banida|Ce compte est banni|Dieses Konto ist gesperrt|Questo account è bannato
+moveAcc|Accounts are online now|Las cuentas ahora son por internet|As contas agora são online|Les comptes sont maintenant en ligne|Konten sind jetzt online|Ora gli account sono online
+moveHelp|Choose your username and a password. You keep everything you have|Elegí tu usuario y una contraseña. No perdés nada de lo que tenés|Escolha seu usuário e uma senha. Você não perde nada|Choisis ton nom et un mot de passe. Tu gardes tout ce que tu as|Wähle Benutzername und Passwort. Du behältst alles|Scegli nome utente e password. Non perdi niente
+moveDo|Keep my account|Conservar mi cuenta|Manter minha conta|Garder mon compte|Mein Konto behalten|Tieni il mio account
+wait_|One moment...|Un momento...|Um momento...|Un instant...|Einen Moment...|Un momento...
+ghost|Ghost|Fantasma|Fantasma|Fantôme|Geist|Fantasma
+ghostOn|It is here|Ya está acá|Já está aqui|Il est là|Er ist da|È qui
+ghostOff|It is gone|Se fue|Foi embora|Il est parti|Er ist weg|Se n\'è andato
+unban|Remove a ban|Sacar un baneo|Remover um banimento|Lever un bannissement|Sperre aufheben|Togli un ban
+unbanned|{0} can play again|{0} puede jugar de nuevo|{0} pode jogar de novo|{0} peut rejouer|{0} darf wieder spielen|{0} può giocare di nuovo
+noUser|Nobody has that username|Nadie tiene ese usuario|Ninguém tem esse usuário|Personne n\'a ce nom|Niemand hat diesen Namen|Nessuno ha quel nome utente
+noOwner|Only bunch can do that|Solo bunch puede hacer eso|Só bunch pode fazer isso|Seul bunch peut faire ça|Das kann nur bunch|Solo bunch può farlo
 l_off|Get off|Bajar|Descer|Descendre|Absteigen|Scendi
 l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
 l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
