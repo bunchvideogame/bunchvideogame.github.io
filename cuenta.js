@@ -48,10 +48,7 @@ export async function vine(){const c=mem(DE);if(!c||!S)return;const r=await pide
 /** {c: mi codigo, n: amigos que ya se sumaron, p: exclusivos que tengo} o {e} */
 export async function invitacion(){if(!S)return{e:'noSession'};const s=S;await vine();const r=await pide('mi_invitacion',{t:s.t,ap:aparato()});if(r.e||S!==s)return r.e?r:{e:'noSession'};s.p=r.p;ponS();return r}
 export async function eligePremios(l){if(!S)return{e:'noSession'};const s=S,r=await pide('elegir_premios',{t:s.t,l});if(!r.e&&S===s){s.p=r.p;ponS()}return r}
-// ---- baneos y fantasma
+// ---- baneos
 export const atrapado=(d,m)=>S?pide('atrapado',{t:S.t,d,m},{ult:true}):Promise.resolve(null);
 export const perdona=k=>S?pide('perdonar',{t:S.t,k}):Promise.resolve(null);
 export const desbanea=u=>S?pide('desbanear',{t:S.t,u}):Promise.resolve({e:'noOwner'});
-const sala=async c=>hx(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bunch-'+c)));
-export const fantasma=async(c,prende)=>S?.o?pide('llamar_fantasma',{t:S.t,sala:await sala(c),prende}):{e:'noOwner'};
-export const hayFantasma=async c=>await pide('hay_fantasma',{sala:await sala(c)})===true;

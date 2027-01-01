@@ -231,8 +231,12 @@ howTokens|Earn Bunch Tokens by playing: arcade games, new places, coins and time
 createRoom|Create room|Crear sala|Criar sala|Créer un salon|Raum erstellen|Crea stanza
 joinRoom|Join|Entrar|Entrar|Rejoindre|Beitreten|Entra
 leaveRoom|Leave room|Salir de la sala|Sair da sala|Quitter le salon|Raum verlassen|Esci dalla stanza
+codeL|Room code|Código de la sala|Código da sala|Code du salon|Raumcode|Codice della stanza
+codeH|Write any code you like, 3 to 8 letters or numbers, and create the room. Your friends write the same code and join. Leave it empty and we make one up. Anyone who guesses the code can come in.|Inventá el código que quieras, de 3 a 8 letras o números, y creá la sala. Tus amigos escriben el mismo y se unen. Si lo dejás vacío, inventamos uno. Cualquiera que adivine el código puede entrar.|Invente o código que quiser, de 3 a 8 letras ou números, e crie a sala. Seus amigos escrevem o mesmo e entram. Se deixar vazio, inventamos um. Quem adivinhar o código pode entrar.|Invente le code que tu veux, de 3 à 8 lettres ou chiffres, et crée le salon. Tes amis écrivent le même et entrent. Si tu laisses vide, on en invente un. Toute personne qui devine le code peut entrer.|Denk dir einen Code aus, 3 bis 8 Buchstaben oder Zahlen, und erstelle den Raum. Deine Freunde geben denselben ein und treten bei. Lässt du das Feld leer, erfinden wir einen. Wer den Code errät, kann hereinkommen.|Inventa il codice che vuoi, da 3 a 8 lettere o numeri, e crea la stanza. I tuoi amici scrivono lo stesso ed entrano. Se lo lasci vuoto ne inventiamo uno. Chi indovina il codice può entrare.
+codeLen|Use 3 to 8 letters or numbers|Usá de 3 a 8 letras o números|Use de 3 a 8 letras ou números|Utilise de 3 à 8 lettres ou chiffres|Nimm 3 bis 8 Buchstaben oder Zahlen|Usa da 3 a 8 lettere o numeri
+codeUsed|That code is already in use. Join it or pick another|Ese código ya se está usando. Unite o elegí otro|Esse código já está em uso. Entre ou escolha outro|Ce code est déjà utilisé. Rejoins-le ou choisis-en un autre|Dieser Code wird schon benutzt. Tritt bei oder nimm einen anderen|Quel codice è già in uso. Entra o scegline un altro
+codeBad|That code is not allowed|Ese código no se puede usar|Esse código não é permitido|Ce code n\'est pas autorisé|Dieser Code ist nicht erlaubt|Quel codice non è consentito
 roomCode|Room code|Código de la sala|Código da sala|Code du salon|Raumcode|Codice della stanza
-haveCode|Have a code?|¿Tenés un código?|Tem um código?|Vous avez un code ?|Hast du einen Code?|Hai un codice?
 people|{0} of {1} here|{0} de {1} acá|{0} de {1} aqui|{0} sur {1} ici|{0} von {1} da|{0} di {1} qui
 roomIs|Room {0}   {1} of {2}|Sala {0}   {1} de {2}|Sala {0}   {1} de {2}|Salon {0}   {1} sur {2}|Raum {0}   {1} von {2}|Stanza {0}   {1} di {2}
 tellCode|Tell your friends this code. Only people with the code can come in.|Pasales este código a tus amigos. Solo entra quien tiene el código.|Passe este código aos seus amigos. Só entra quem tem o código.|Donnez ce code à vos amis. Seuls ceux qui ont le code peuvent entrer.|Gib deinen Freunden diesen Code. Nur wer ihn hat, kommt herein.|Dai questo codice ai tuoi amici. Entra solo chi ha il codice.
@@ -241,7 +245,6 @@ noRoom|No room with that code|No hay ninguna sala con ese código|Nenhuma sala c
 roomFull|That room is full|Esa sala está llena|Essa sala está cheia|Ce salon est plein|Dieser Raum ist voll|Quella stanza è piena
 roomLost|The room closed|La sala se cerró|A sala fechou|Le salon est fermé|Der Raum wurde geschlossen|La stanza si è chiusa
 roomOff|Private rooms are not available here|Las salas privadas no están disponibles acá|As salas privadas não estão disponíveis aqui|Les salons privés ne sont pas disponibles ici|Private Räume sind hier nicht verfügbar|Le stanze private non sono disponibili qui
-sixDigits|The code has 6 numbers|El código tiene 6 números|O código tem 6 números|Le code a 6 chiffres|Der Code hat 6 Ziffern|Il codice ha 6 numeri
 cameIn|{0} came in|Entró {0}|{0} entrou|{0} est arrivé|{0} ist da|È entrato {0}
 wentOut|{0} left|Se fue {0}|{0} saiu|{0} est parti|{0} ist weg|{0} è uscito
 blockP|Block|Bloquear|Bloquear|Bloquer|Blockieren|Blocca
@@ -359,7 +362,6 @@ dMoon|Moon: you jump six times higher|Luna: saltás seis veces más alto|Lua: vo
 dEarth|Earth: you weigh the same as always|Tierra: pesás lo de siempre|Terra: você pesa o de sempre|Terre : tu pèses comme d'habitude|Erde: Du wiegst so viel wie immer|Terra: pesi come sempre
 dJup|Jupiter: everything weighs 2.5 times more|Júpiter: todo pesa 2,5 veces más|Júpiter: tudo pesa 2,5 vezes mais|Jupiter : tout pèse 2,5 fois plus|Jupiter: Alles wiegt 2,5-mal so viel|Giove: tutto pesa 2,5 volte di più
 dSpace|Space: nothing falls. Hold Jump to float up|Espacio: nada se cae. Mantené Saltar para subir flotando|Espaço: nada cai. Segure Pular para subir flutuando|Espace : rien ne tombe. Garde Sauter appuyé pour monter en flottant|Weltall: Nichts fällt. Halte Springen gedrückt, um hochzuschweben|Spazio: niente cade. Tieni premuto Salta per salire fluttuando
-l_hola|Welcome to the Lab! Press anything|¡Bienvenido al Laboratorio! Apretá lo que quieras|Boas-vindas ao Laboratório! Aperte o que quiser|Bienvenue au Labo ! Appuie sur tout ce que tu veux|Willkommen im Labor! Drück, was du willst|Ecco il Laboratorio! Premi quello che vuoi
 lighter|The game closed by itself last time. Now it runs lighter|La última vez el juego se cerró solo. Ahora va más liviano|Da última vez o jogo fechou sozinho. Agora está mais leve|La dernière fois, le jeu s'est fermé tout seul. Il est maintenant plus léger|Letztes Mal hat sich das Spiel selbst beendet. Jetzt läuft es leichter|L'ultima volta il gioco si è chiuso da solo. Ora è più leggero
 lastProb|Last problems|Últimos problemas|Últimos problemas|Derniers problèmes|Letzte Probleme|Ultimi problemi
 chat|Chat|Chat|Chat|Chat|Chat|Chat
@@ -401,32 +403,12 @@ moveAcc|Accounts are online now|Las cuentas ahora son por internet|As contas ago
 moveHelp|Choose your username and a password. You keep everything you have|Elegí tu usuario y una contraseña. No perdés nada de lo que tenés|Escolha seu usuário e uma senha. Você não perde nada|Choisis ton nom et un mot de passe. Tu gardes tout ce que tu as|Wähle Benutzername und Passwort. Du behältst alles|Scegli nome utente e password. Non perdi niente
 moveDo|Keep my account|Conservar mi cuenta|Manter minha conta|Garder mon compte|Mein Konto behalten|Tieni il mio account
 wait_|One moment...|Un momento...|Um momento...|Un instant...|Einen Moment...|Un momento...
-ghost|Ghost|Fantasma|Fantasma|Fantôme|Geist|Fantasma
 unban|Remove a ban|Sacar un baneo|Remover um banimento|Lever un bannissement|Sperre aufheben|Togli un ban
 unbanned|{0} can play again|{0} puede jugar de nuevo|{0} pode jogar de novo|{0} peut rejouer|{0} darf wieder spielen|{0} può giocare di nuovo
 noUser|Nobody has that username|Nadie tiene ese usuario|Ninguém tem esse usuário|Personne n\'a ce nom|Niemand hat diesen Namen|Nessuno ha quel nome utente
 noOwner|Only bunch can do that|Solo bunch puede hacer eso|Só bunch pode fazer isso|Seul bunch peut faire ça|Das kann nur bunch|Solo bunch può farlo
-l_off|Get off|Bajar|Descer|Descendre|Absteigen|Scendi
-l_go|Enter the Lab|Entrar al Laboratorio|Entrar no Laboratório|Entrer au Labo|Ins Labor gehen|Entra nel Laboratorio
-l_fire|Fire the cannon|Disparar el cañón|Disparar o canhão|Tirer au canon|Kanone abfeuern|Spara col cannone
-l_build|Put everything back|Ordenar todo|Arrumar tudo|Tout remettre en place|Alles wieder aufbauen|Rimetti tutto a posto
-l_magnet|Turn on the magnet|Prender el imán|Ligar o ímã|Allumer l'aimant|Magnet einschalten|Accendi il magnete
-l_magnetOff|Turn off the magnet|Apagar el imán|Desligar o ímã|Éteindre l'aimant|Magnet ausschalten|Spegni il magnete
-l_swing|Swing the balls|Balancear las bolas|Balançar as bolas|Lancer les boules|Kugeln schwingen lassen|Fai oscillare le sfere
-l_drop|Drop them|Soltarlas|Soltar|Les lâcher|Fallen lassen|Lasciale cadere
-l_airOff|Take the air out|Sacar el aire|Tirar o ar|Enlever l'air|Luft absaugen|Togli l'aria
-l_airOn|Let the air in|Dejar entrar el aire|Deixar o ar entrar|Laisser entrer l'air|Luft hereinlassen|Fai entrare l'aria
 airOff|No air: the feather and the iron ball fall together|Sin aire: la pluma y la bola de hierro caen juntas|Sem ar: a pena e a bola de ferro caem juntas|Sans air : la plume et la boule de fer tombent ensemble|Ohne Luft: Feder und Eisenkugel fallen gleich schnell|Senza aria: la piuma e la palla di ferro cadono insieme
 airOn|With air: the feather falls slowly|Con aire: la pluma cae despacio|Com ar: a pena cai devagar|Avec de l'air : la plume tombe lentement|Mit Luft: Die Feder fällt langsam|Con l'aria: la piuma cade piano
-l_windOff|Turn off the fan|Apagar el ventilador|Desligar o ventilador|Éteindre le ventilateur|Ventilator ausschalten|Spegni il ventilatore
-l_windOn|Turn on the fan|Prender el ventilador|Ligar o ventilador|Allumer le ventilateur|Ventilator einschalten|Accendi il ventilatore
-l_pink|Add pink|Poner rosa|Pôr rosa|Ajouter du rose|Rosa dazugeben|Aggiungi rosa
-l_yellow|Add yellow|Poner amarillo|Pôr amarelo|Ajouter du jaune|Gelb dazugeben|Aggiungi giallo
-l_blue|Add blue|Poner azul|Pôr azul|Ajouter du bleu|Blau dazugeben|Aggiungi blu
-l_mirror|Turn the mirror|Girar el espejo|Girar o espelho|Tourner le miroir|Spiegel drehen|Gira lo specchio
-l_ride|Ride the marble|Subir a la bola|Entrar na bola|Monter dans la bille|In die Kugel steigen|Sali nella biglia
-l_touch|Touch it|Tocarla|Tocar|La toucher|Anfassen|Toccala
-l_speed|{0} km/h|{0} km/h|{0} km/h|{0} km/h|{0} km/h|{0} km/h
 rainbow|White light is made of all the colors!|¡La luz blanca tiene todos los colores!|A luz branca tem todas as cores!|La lumière blanche contient toutes les couleurs !|Weißes Licht enthält alle Farben!|La luce bianca contiene tutti i colori!
 p_boom|Boom!|¡Bum!|Bum!|Boum !|Bumm!|Bum!
 p_feather|Light as a feather: jump!|Liviano como una pluma: ¡saltá!|Leve como uma pena: pule!|Léger comme une plume : saute !|Federleicht: Spring!|Leggero come una piuma: salta!
@@ -438,7 +420,6 @@ p_snow|It is snowing!|¡Está nevando!|Está nevando!|Il neige !|Es schneit!|Nev
 p_bubbles|Pop the bubbles!|¡Reventá las burbujas!|Estoure as bolhas!|Éclate les bulles !|Lass die Blasen platzen!|Scoppia le bolle!
 p_lanterns|Flying lanterns!|¡Faroles que vuelan!|Lanternas voadoras!|Des lanternes volantes !|Fliegende Laternen!|Lanterne volanti!
 p_fireworks|Fireworks!|¡Fuegos artificiales!|Fogos de artifício!|Feu d'artifice !|Feuerwerk!|Fuochi d'artificio!
-The Lab|The Lab|El Laboratorio|O Laboratório|Le Labo|Das Labor|Il Laboratorio
 Glaze Rise|Glaze Rise|Torre del Esmalte|Torre de Esmalte|Tour d\'Émail|Glasurturm|Torre di Smalto`;
 const O=Object.keys(IDIOMAS),D={};for(const l of F.split('\n')){const[k,...v]=l.split('|');D[k]=v}
 let yo='en';export const idioma=n=>{if(O.includes(n))yo=n;return yo};

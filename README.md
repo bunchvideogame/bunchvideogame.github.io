@@ -1,5 +1,5 @@
 # BUNCH!
 
-Fifteen little clay animals, an Arcade full of games and a Lab with real physics.
+Fifteen little clay animals, an Arcade full of games.
 
 Play: https://bunchvideogame.github.io
