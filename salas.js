@@ -1,5 +1,5 @@
 // Salas privadas con codigo de 3 a 8 letras o numeros. Usan el canal en vivo de la pagina: solo entran personas que pueden abrirla.
-import*as T from'three';import{animal,poner,DE_EMOTE,GESTOS}from'./mundo.js?v=77a9dc4e';import{vestir,datos}from'./tienda.js?v=77a9dc4e';import{pinta,limpia}from'./pintura.js?v=77a9dc4e';import{apodo}from'./cuenta.js?v=77a9dc4e';import{Parlante}from'./voz.js?v=77a9dc4e';import{censura}from'./censura.js?v=77a9dc4e';import{globo}from'./charla.js?v=77a9dc4e';
+import*as T from'three';import{animal,poner,DE_EMOTE,GESTOS}from'./mundo.js?v=574de0e8';import{vestir,datos}from'./tienda.js?v=574de0e8';import{pinta,limpia}from'./pintura.js?v=574de0e8';import{apodo}from'./cuenta.js?v=574de0e8';import{Parlante}from'./voz.js?v=574de0e8';import{censura}from'./censura.js?v=574de0e8';import{globo}from'./charla.js?v=574de0e8';
 const tiene=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 export const MAX=8,NADA='NOTHING';const vale=c=>c.length<3?'codeLen':censura(c)!==c?'codeBad':'';const ALTO={Pompom:1.52,Taffy:1.3,Sherbet:1.3,Pip:1.32,Gumdrop:1.28,Tumble:1.22,Nubbin:1.15,Hoopla:1.0};const espera=s=>new Promise(r=>setTimeout(r,s*1000)),num=(x,a,b,d=0)=>Number.isFinite(x)?Math.max(a,Math.min(b,x)):d;
 /** cartelito con el apodo, arriba de la cabeza. Se agranda un poco cuando habla */

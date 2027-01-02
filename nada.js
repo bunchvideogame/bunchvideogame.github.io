@@ -1,7 +1,7 @@
 // NOTHING14: un jugador que no es nadie. Solo existe en la sala NOTHING. Es Pompom pintado de gris con los colores de siempre.
 // Mientras suena su cancion (2:21) esta quieto y mira. Cuando termina, corre a todos, atraviesa paredes y va a cualquier lugar. Solo se salva quien sale de la sala.
 // Lo mueve quien entro primero; si deja de llegar, cada uno sigue solo. A quien toca lo decide el aparato del tocado.
-import*as T from'three';import{animal,poner}from'./mundo.js?v=77a9dc4e';import{pinta}from'./pintura.js?v=77a9dc4e';import{cartel}from'./salas.js?v=77a9dc4e';
+import*as T from'three';import{animal,poner}from'./mundo.js?v=574de0e8';import{pinta}from'./pintura.js?v=574de0e8';import{cartel}from'./salas.js?v=574de0e8';
 const V3=T.Vector3,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),num=(x,a,b)=>Number.isFinite(x)?cl(x,a,b):0,ZO=['','arcade','laberinto','cocina','esmalte'];
 export const SALA='NOTHING',NOMBRE='NOTHING14',CANCION=141,GRISES=[27,26,28,29],TOCA=.8,CASA_=[.9,.1,6.6];
 export function nada(W,{SA,PA,alTocar,volumen=()=>1,nombres=()=>true,llega=()=>{}}){let F=null,a=null,ca=null,cargando=null,BU={},so=null;const v=new V3,q=new V3,ray=new T.Raycaster,net=new V3;
