@@ -1,25 +1,26 @@
 // NOTHING14: un jugador que no es nadie. Solo existe en la sala NOTHING, y solo a veces: una de cada cinco. Se sortea una vez, cuando la sala empieza, y vale para todos. Es Pompom pintado de gris con los colores de siempre.
 // Mientras habla (voz14.mp3, 25 segundos) esta quieto y mira. Apenas termina, grita y corre a todos, atraviesa paredes y va a cualquier lugar. Solo se salva quien sale de la sala.
 // Lo mueve quien entro primero; si deja de llegar, cada uno sigue solo. A quien toca lo decide el aparato del tocado.
-import*as T from'three';import{animal,poner}from'./mundo.js?v=0aa19cfc';import{pinta}from'./pintura.js?v=0aa19cfc';import{cartel}from'./salas.js?v=0aa19cfc';
+import*as T from'three';import{animal,poner}from'./mundo.js?v=b8ab8b08';import{pinta}from'./pintura.js?v=b8ab8b08';import{cartel}from'./salas.js?v=b8ab8b08';
 const V3=T.Vector3,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),num=(x,a,b)=>Number.isFinite(x)?cl(x,a,b):0,ZO=['','arcade','laberinto','cocina','esmalte'];
 export const SALA='NOTHING',NOMBRE='NOTHING14',CANCION=25.3,SUERTE=1/5,GRISES=[27,26,28,29],TOCA=.8,CASA_=[.9,.1,6.6];
-export function nada(W,{SA,PA,alTocar,volumen=()=>1,nombres=()=>true,llega=()=>{}}){let F=null,a=null,ca=null,cargando=null,BU={},so=null;const v=new V3,q=new V3,ray=new T.Raycaster,net=new V3;
+export function nada(W,{SA,PA,alTocar,volumen=()=>1,nombres=()=>true,llega=()=>{},vale=async()=>false}){let F=null,a=null,ca=null,cargando=null,BU={},so=null;const v=new V3,q=new V3,ray=new T.Raycaster,net=new V3;
  const trae=()=>cargando??=Promise.all([animal(W,'Pompom').then(async x=>{a=x;a.m.userData.otro=a.m.userData.siempre=true;a.m.visible=false;await pinta(a,GRISES).catch(()=>{});ca=cartel(W);ca.visible=false;ca.userData.siempre=true;W.s.add(ca)}),...['voz14','grito'].map(n=>W.ac?fetch(n+'.mp3').then(r=>r.arrayBuffer()).then(b=>W.ac.decodeAudioData(b)).then(b=>{BU[n]=b}).catch(()=>{}):null)]).catch(()=>{cargando=null});
  const calla=()=>{if(!so)return;const x=so;so=null;try{x.g.gain.setTargetAtTime(0,W.ac.currentTime,.03);x.s.stop(W.ac.currentTime+.25)}catch(e){}};
  const suena=(n,en=0)=>{if(so?.n===n||!W.ac||!BU[n])return;calla();const A=W.ac,s=A.createBufferSource(),g=A.createGain(),p=n==='grito'?A.createStereoPanner?.():null;s.buffer=BU[n];s.loop=n==='grito';g.gain.value=0;s.connect(g);if(p)g.connect(p).connect(W.sale||A.destination);else g.connect(W.sale||A.destination);s.start(0,en);so={n,s,g,p,t0:A.currentTime-en}};
  const yo=()=>PA?.yo,todos=()=>{const L=[{id:yo(),t:SA.t0||0,z:W.zona||'',p:W.pos,yo:true}];for(const o of SA.lista.values())if(o.n&&typeof o.d?.id==='string')L.push({id:o.d.id.slice(0,6),t:+o.d.t||0,z:ZO.includes(o.d.zn||'')?o.d.zn||'':'?',p:o.pos,o});return L.sort((x,y)=>x.t-y.t)};
  const piso=(p,z,alto)=>{if(z!==(W.zona||'')||!W.bvh)return null;ray.ray.origin.set(p.x,p.y+alto,p.z);ray.ray.direction.set(0,-1,0);const h=W.bvh.raycastFirst(ray.ray,T.DoubleSide);return h?h.point.y:null};
  const fuera=()=>{F=null;calla();if(a)a.m.visible=false;if(ca)ca.visible=false};
- const G={SALA,NOMBRE,get hay(){return!!F&&F.si===true&&!!a},get sorteo(){return F?F.si:undefined},get estado(){return F&&F.si===true&&{t:F.t,z:F.z,p:F.p.toArray(),a:F.a,jefe:F.jefe,cara:a?.m.visible,suena:so?.n||''}},termina:fuera,
+ const G={SALA,NOMBRE,get hay(){return!!F&&F.si===true&&!!a},/** bunch lo llama (el servidor ya dijo que si): aparece aunque el sorteo haya dicho que no */llama(){if(!F||F.si===true)return false;F.si=true;F.fz=true;trae();return true},get sorteo(){return F?F.si:undefined},get estado(){return F&&F.si===true&&{t:F.t,z:F.z,p:F.p.toArray(),a:F.a,jefe:F.jefe,cara:a?.m.visible,suena:so?.n||''}},termina:fuera,
   /** para las pruebas: adelanta la cancion, o fija la suerte */salta(t){if(F)F.t=t},fija:null,
-  paquete(){return F?.si!==true?{nf:F&&F.si===false?0:undefined,nk:undefined,np:undefined}:{nf:1,nk:Math.floor(F.t),np:F.jefe?[ZO.indexOf(F.z),...F.p.toArray().map(x=>Math.round(x*100)/100),Math.round(F.y*100)/100,F.a||'']:undefined}},
+  paquete(){return F?.si!==true?{nf:F&&F.si===false?0:undefined,nk:undefined,np:undefined}:{nf:F.fz?2:1,nk:Math.floor(F.t),np:F.jefe?[ZO.indexOf(F.z),...F.p.toArray().map(x=>Math.round(x*100)/100),Math.round(F.y*100)/100,F.a||'']:undefined}},
   /** el ultimo pedacito de lo que sonaba, trabado, como cuando se cuelga un juego */
   traba(ms){calla();if(!W.ac||!BU.grito)return;const A=W.ac,s=A.createBufferSource(),g=A.createGain();s.buffer=BU.grito;s.loop=true;s.loopStart=.6;s.loopEnd=.69;g.gain.value=volumen()*.9;s.connect(g).connect(W.sale||A.destination);s.start(0,.6);s.stop(A.currentTime+ms/1000)},
   paso(dt){if(SA?.codigo!==SALA){if(F)fuera();return}
    if(!F){F={si:null,w:0,t:0,z:'',p:new V3(...CASA_),y:0,a:'',esp:0,jefe:false,k:'',kt:0,an:'',c:SA.t0}}
-   if(F.si===null){/* el sorteo: si alguien ya lo sabe, vale ese. Si no, lo hace el que entro primero */F.w+=dt;const L=todos();for(const x of L){const f=x.o?.d?.nf;if(f===0||f===1){F.si=f===1;break}}if(F.si===null&&(L[0].yo?F.w>1.5:F.w>6))F.si=G.fija??Math.random()<SUERTE;if(F.si===true)trae()}
-   if(F.si!==true)return;
+   if(F.si===null){/* el sorteo: si alguien ya lo sabe, vale ese. Si no, lo hace el que entro primero */F.w+=dt;const L=todos();for(const x of L){const f=x.o?.d?.nf;if(f===0||f===1)F.si=F.si||f===1}if(F.si===null&&(L[0].yo?F.w>1.5:F.w>6))F.si=G.fija??Math.random()<SUERTE;if(F.si===true)trae()}
+   /* alguien dice que bunch lo llamo: se le pregunta al servidor antes de creerle */
+   if(F.si!==true){if((F.pr=(F.pr||0)-dt)<=0&&todos().some(x=>x.o?.d?.nf===2)){F.pr=4;const f=F;Promise.resolve(vale()).then(v=>{if(v&&F===f&&F.si!==true){F.si=true;F.fz=true;trae()}}).catch(()=>{})}if(F.si!==true)return}
    if(!a||!a.m.parent&&!W.s)return;if(!F.ya){F.ya=true;llega()}const L=todos(),caza=F.t>=CANCION;
    // la cancion de todos va junta: manda la del que entro primero
    /* no empieza a contar hasta tener la voz cargada (8 s como mucho) */F.t+=F.t===0&&W.ac&&!BU.voz14&&(F.es=(F.es||0)+dt)<8?0:dt;F.kt+=dt;for(const x of L){const k=x.o?.d?.nk;if(Number.isInteger(k)&&k>=0&&k<3600&&k>F.t+.9)F.t=k}
