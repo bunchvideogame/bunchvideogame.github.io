@@ -1,5 +1,5 @@
 // Lo que vive en Kiln Hill sin ser un juego: paredes de bloques que se rompen y se vuelven a armar, mariposas en el jardin y el agua de la fuente.
-import*as T from'three';import{esmalte}from'./mundo.js?v=36b475f8';import{choca}from'./juego.js?v=36b475f8';
+import*as T from'three';import{esmalte}from'./mundo.js?v=0aa19cfc';import{choca}from'./juego.js?v=0aa19cfc';
 const V3=T.Vector3,v=new V3,w=new V3,q=new T.Quaternion,m4=new T.Matrix4,ES=new V3,Y=new V3(0,1,0);
 export function pueblo(W){const J=W.J,U=W.U,G=W.G,S=W.s,g=W.jg={},son=(...a)=>W.son?.(...a),luz=h=>{const m=esmalte(W.o,'lejos');m.color.set(h);return m},caja=(c,hx,hy,hz,a=0,x={})=>{const k={c,hx,hy,hz,a,on:true,...x};W.cajas.push(k);return k};
  // ---- paredes de bloques sueltos

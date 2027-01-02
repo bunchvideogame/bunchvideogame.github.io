@@ -1,6 +1,6 @@
 // Los juegos del Arcade: escondidas, mancha, mancha congelada, mancha de esmalte, busqueda de copas y el piso es esmalte.
 // Manda uno solo: el que lleva mas tiempo en el lugar (el anfitrion). Lleva el reloj, los roles y los jugadores de relleno; el resto recibe eso y avisa lo que hizo.
-import*as T from'three';import{animal,poner,abajo}from'./mundo.js?v=36b475f8';
+import*as T from'three';import{animal,poner,abajo}from'./mundo.js?v=0aa19cfc';
 const V3=T.Vector3,v=new V3,w=new V3,ry=new T.Ray,OX=80,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),az=n=>Math.floor(Math.random()*n),r2=x=>Math.round(x*100)/100;
 export const MODOS={hide:{id:'HIDE',esconde:25,dura:140,total:5},tag:{id:'TAG',dura:90,total:5},freeze:{id:'FREEZE',dura:120,total:6},infect:{id:'SPLAT',dura:90,total:6},hunt:{id:'HUNT',dura:75,total:4},rise:{id:'RISE',dura:130,total:5}};
 const ANI=['Idle','Walk','Run','Jump','Fall','Climb','Cheer','Sad','Shy','Laugh','Look','Dance','Wave'],COP=12;
